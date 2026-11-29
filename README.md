@@ -27,8 +27,8 @@ The UI started from the pen.dev design file `droolbites.pen`; later revisions we
 | Part | Choice |
 |---|---|
 | Framework | Next.js 16.4 (App Router, server actions), React 19, TypeScript 5 |
-| Styling | Tailwind CSS v4 with tokens copied from the pen file, `lucide-react` icons |
-| Database | MySQL 8.4 via Prisma 7 with the MariaDB driver adapter (`prisma/schema.prisma`, mirrors the PDM) |
+| Styling | Tailwind CSS v4 (design tokens in `src/app/globals.css`), `lucide-react` icons |
+| Database | MySQL 8.4 via Prisma 7 with the MariaDB driver adapter (`prisma/schema.prisma`) |
 | Validation | `zod` on every form and server action |
 | Auth | Email + password (`bcryptjs` hashes) and Sign in with Google (OAuth with PKCE via `arctic`); signed JWT session cookie (`jose`) |
 | Maps | Leaflet with OpenStreetMap tiles, address search and reverse geocoding through OpenStreetMap Nominatim, road distance from the public OSRM router. No Google Maps and no API key; see [Delivery](#delivery-map-distance-and-fee) |
@@ -195,7 +195,7 @@ The distance is measured on the server when the checkout details are saved (the 
 
 | Value | What happens |
 |---|---|
-| `mock` (default) | No money moves. VA numbers, payment codes and QRIS strings are derived from the order; the pay page has a "Simulate payment" button (development only). |
+| `mock` (default) | No money moves. VA numbers, payment codes and QRIS strings are derived from the order; the pay page has a "Simulate payment" button. For local development and tests; production uses `belibayar`. |
 | `belibayar` | Real payments through the [Belibayar Direct API](https://docs.belibayar.id/docs). A `byr_test_` key uses the sandbox namespace (`/direct/v1/sandbox/…`) and keeps a "Simulate payment" button that calls the sandbox simulate endpoint; a `byr_live_` key charges real money and never shows it. |
 
 **Methods:** virtual account (BCA, BNI, Mandiri, BRI, Permata, BSI, Muamalat, CIMB Niaga, Sinarmas, Neo Commerce, Maybank), retail (Indomaret, Alfamart; off until switched on in Admin › Store settings), e-wallet (OVO, DANA, ShopeePay) and QRIS. With Belibayar, checkout only offers methods that are both switched on in store settings and active in the gateway's channel list (fetched server-side, cached 10 minutes), and shows the gateway's logos.
@@ -229,7 +229,7 @@ FAKE_BELIBAYAR_SECRET=local-secret node scripts/fake-belibayar.mjs     # http://
 
 ## Run it locally
 
-Requirements: Node.js 20+, Docker Desktop.
+Requirements: Node.js 20.9+ (the Docker image uses 22), Docker Desktop.
 
 ```bash
 npm install
@@ -263,10 +263,11 @@ Templates: [`.env.example`](.env.example) (development) and [`.env.production.ex
 | `AUTH_SECRET` | Session signing key (`openssl rand -base64 32`). Changing it signs everyone out and voids emailed links |
 | `AUTH_TRUST_HOST` | `true` |
 | `APP_URL` | Public site URL, used in emails, payment callbacks and the Google redirect. Must be `https` in production |
-| `TRUST_PROXY` | `1` behind one reverse proxy that sets `X-Real-IP` / `X-Forwarded-For` (nginx on the VPS); rate limits then key on the client IP |
+| `TRUST_PROXY` | `1` behind one reverse proxy that sets `X-Real-IP` / `X-Forwarded-For` (nginx on the VPS); rate limits then key on the client IP. Without it those headers are ignored (anyone can fake them) and limits apply per email address plus one shared bucket |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | Outgoing email. Empty `SMTP_HOST` turns email off; everything else keeps working |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | "Continue with Google" for customers; empty hides the button. Redirect URI: `<APP_URL>/auth/google/callback` |
 | `PAYMENT_PROVIDER` | `mock` or `belibayar` |
+| `MOCK_SERVICE_FEE` | Optional flat service fee (rupiah) the `mock` provider adds, to try the "Service fee" line locally |
 | `BELIBAYAR_BASE_URL`, `BELIBAYAR_API_KEY`, `BELIBAYAR_SECRET_KEY`, `BELIBAYAR_WEBHOOK_SECRET` | Belibayar Direct API credentials (dashboard › Kredensial) |
 | `DEMO_PAYMENTS` | `on` shows the PAY INSTANTLY button |
 | `STORE_HOURS_ALWAYS_OPEN` | `on` ignores opening hours (testing only) |
@@ -290,12 +291,9 @@ Templates: [`.env.example`](.env.example) (development) and [`.env.production.ex
 | `npx tsx scripts/stock.test.ts` | Stock: taking, restoring, short orders, storefront labels (needs the local DB) |
 | `npx tsx scripts/demo-payment.test.ts` | Instant payment, service-fee formula, VA minimum (needs the local DB and Mailpit) |
 | `npx tsx scripts/store-hours.test.ts` | Opening hours, last-order cutoff, next opening |
-| `npx tsx scripts/check-cn.ts` | Sanity check for the `cn()` class merger |
 | `npx tsx scripts/email-preview.ts <dir>` | Render every email (EN + ID) to HTML and text files, no DB or SMTP |
 | `node scripts/og-images.mjs` | Build the 1200×630 link-preview images |
 | `node scripts/fake-belibayar.mjs` | Local stand-in for the Belibayar API (see [Payments](#payments)) |
-| `node scripts/shot.mjs <route> [--width 390] [--full]` | Screenshot a page into `.shots/` |
-| `node scripts/session-token.mjs` | Signed session cookie for screenshots of signed-in pages |
 | `bash scripts/backup-db.sh` | Production database backup (VPS) |
 
 A full local check before a deploy:
@@ -325,9 +323,6 @@ docker compose --profile app run --rm migrate npx prisma db seed   # demo data, 
 ```
 
 Other devices on the same Wi-Fi can open `http://<laptop-ip>:8080` (only the app port is open to the LAN; MySQL and Mailpit listen on 127.0.0.1). Links in emails use `APP_URL`, which compose sets to `http://localhost:8080` for the app service; change it in `compose.yml` to `http://<laptop-ip>:8080` so those links also work on a phone, then rerun `docker compose --profile app up -d`.
-
-Sign-in and password-reset rate limits key on the client IP only when `TRUST_PROXY=1`. Without it the forwarding headers are ignored, since anyone can fake them, and limits apply per email address plus one shared bucket for all clients.
-
 ## Deploy (VPS)
 
 Production runs on a VPS behind the host's nginx (HTTPS via certbot) at https://droolbites.biz.id: MySQL and the app run in Docker, the app listens only on `127.0.0.1:3010` and MySQL has no host port. Step-by-step guide (Bahasa Indonesia): [docs/deploy-vps.md](docs/deploy-vps.md).
@@ -381,4 +376,4 @@ docs                   build conventions, VPS deploy guide
 deploy                 nginx site for the VPS
 ```
 
-More: [`DESIGN.md`](DESIGN.md) (visual rules and badges), [`docs/ui-conventions.md`](docs/ui-conventions.md) (how pages are built from the design), [`docs/deploy-vps.md`](docs/deploy-vps.md) (server setup).
+More: [`DESIGN.md`](DESIGN.md) (visual rules and badges), [`docs/ui-conventions.md`](docs/ui-conventions.md) (tokens, shared components, helpers, Next.js 16 rules), [`docs/deploy-vps.md`](docs/deploy-vps.md) (server setup).
