@@ -242,7 +242,7 @@ export function PaymentForm({
                 {errorText}
               </p>
             ) : null}
-            <div className={cn("flex items-center gap-4", demo && "lg:items-start")}>
+            <div className="flex items-center gap-4">
               <p className="flex min-w-0 flex-1 flex-col">
                 <span className="text-[13px] leading-5 text-muted-foreground lg:text-sm lg:leading-[21px]">{p.payingWith}</span>
                 <span
@@ -252,8 +252,8 @@ export function PaymentForm({
                   {method ? paymentMethodInfo[method].name : "—"}
                 </span>
               </p>
-              {/* From lg PAY INSTANTLY stacks right under PAY at the same width. */}
-              <div className="flex shrink-0 flex-col gap-3">
+              {/* From lg PAY INSTANTLY sits to the left of PAY. PAY stays first in the DOM so Enter submits PAY. */}
+              <div className="flex shrink-0 flex-row-reverse items-center gap-3">
                 <Button
                   type="submit"
                   onClick={() => setSkipping(false)}
