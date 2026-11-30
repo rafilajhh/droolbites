@@ -147,6 +147,21 @@ export function PaymentForm({
     },
   ];
 
+  /** The secondary submit that places the order paid without the gateway (DEMO_PAYMENTS on). */
+  const instantButton = (className: string) => (
+    <Button
+      type="submit"
+      name="demo"
+      value="1"
+      variant="secondary"
+      onClick={() => setSkipping(true)}
+      disabled={pending || !method || closed}
+      className={className}
+    >
+      {pending && skipping ? p.placing : p.payInstantly}
+    </Button>
+  );
+
   return (
     <CheckoutColumns
       summaryFirst
@@ -227,7 +242,7 @@ export function PaymentForm({
                 {errorText}
               </p>
             ) : null}
-            <div className="flex items-center gap-4">
+            <div className={cn("flex items-center gap-4", demo && "lg:items-start")}>
               <p className="flex min-w-0 flex-1 flex-col">
                 <span className="text-[13px] leading-5 text-muted-foreground lg:text-sm lg:leading-[21px]">{p.payingWith}</span>
                 <span
@@ -237,22 +252,27 @@ export function PaymentForm({
                   {method ? paymentMethodInfo[method].name : "—"}
                 </span>
               </p>
-              <Button
-                type="submit"
-                onClick={() => setSkipping(false)}
-                className="shrink-0 px-5 sm:px-7"
-                disabled={pending || !method || closed}
-                aria-describedby={
-                  [storeClosed && "payment-closed", short.length > 0 && "payment-stock", feeMayApply && "payment-fee-note"].filter(Boolean).join(" ") ||
-                  undefined
-                }
-              >
-                {pending && !skipping
-                  ? p.placing
-                  : feeMayApply && methodFee === undefined
-                    ? p.placeOrder
-                    : p.pay(formatRupiah(payTotal))}
-              </Button>
+              {/* From lg PAY INSTANTLY stacks right under PAY at the same width. */}
+              <div className="flex shrink-0 flex-col gap-3">
+                <Button
+                  type="submit"
+                  onClick={() => setSkipping(false)}
+                  className="px-5 sm:px-7"
+                  disabled={pending || !method || closed}
+                  aria-describedby={
+                    [storeClosed && "payment-closed", short.length > 0 && "payment-stock", feeMayApply && "payment-fee-note"]
+                      .filter(Boolean)
+                      .join(" ") || undefined
+                  }
+                >
+                  {pending && !skipping
+                    ? p.placing
+                    : feeMayApply && methodFee === undefined
+                      ? p.placeOrder
+                      : p.pay(formatRupiah(payTotal))}
+                </Button>
+                {demo ? instantButton("px-5 sm:px-7 max-lg:hidden") : null}
+              </div>
             </div>
             {feeMayApply ? (
               <p id="payment-fee-note" className="text-[13px] leading-5 text-pretty text-muted-foreground lg:max-w-[600px] lg:text-sm lg:leading-[21px]">
@@ -268,22 +288,8 @@ export function PaymentForm({
               </p>
             ) : null}
           </div>
-          {/* DEMO_PAYMENTS on: under PAY from lg; below lg at the end of the column (the bar above is pinned). */}
-          {demo ? (
-            <div className="flex w-full pt-6 lg:justify-end lg:pt-4">
-              <Button
-                type="submit"
-                name="demo"
-                value="1"
-                variant="secondary"
-                onClick={() => setSkipping(true)}
-                disabled={pending || !method || closed}
-                className="w-full px-5 sm:w-auto sm:px-7"
-              >
-                {pending && skipping ? p.placing : p.payInstantly}
-              </Button>
-            </div>
-          ) : null}
+          {/* Below lg the bar above is pinned, so PAY INSTANTLY sits full width at the end of the column. */}
+          {demo ? <div className="flex w-full pt-6 lg:hidden">{instantButton("w-full")}</div> : null}
         </div>
       </form>
     </CheckoutColumns>
