@@ -64,8 +64,9 @@ export const commonMessages = defineMessages({
       emptyTitle: "Your cart is empty",
       emptyBody: "Pick a few desserts from the menu and they'll show up here.",
       emptyCta: "SEE THE MENU",
-      decrease: "Decrease quantity",
-      increase: "Increase quantity",
+      /** Per line, so a screen reader hears which dessert the button changes. */
+      decrease: (name: string) => `Fewer ${name}`,
+      increase: (name: string) => `More ${name}`,
       updateError: "Couldn't update your cart. Please try again.",
       status: (n: number, subtotal: string) => `${n} ${n === 1 ? "item" : "items"}, subtotal ${subtotal}`,
       /** Stock on a cart line: sold out or short since it was added, or the last ones are in the cart. */
@@ -162,8 +163,8 @@ export const commonMessages = defineMessages({
       emptyTitle: "Keranjangmu masih kosong",
       emptyBody: "Pilih beberapa dessert dari menu, nanti muncul di sini, ya.",
       emptyCta: "LIHAT MENU",
-      decrease: "Kurangi jumlah",
-      increase: "Tambah jumlah",
+      decrease: (name: string) => `Kurangi ${name}`,
+      increase: (name: string) => `Tambah ${name}`,
       updateError: "Keranjang gagal diperbarui. Coba lagi, ya.",
       status: (n: number, subtotal: string) => `${n} item, subtotal ${subtotal}`,
       soldOut: "Lagi habis. Hapus dulu untuk checkout.",

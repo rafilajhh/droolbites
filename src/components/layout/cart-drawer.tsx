@@ -202,7 +202,7 @@ export function CartDrawer({
                           // A tracked size stops at what's left (a line already over it can only go down).
                           max={stock === null ? 99 : Math.min(99, Math.max(stock, 1))}
                           onChange={(qty) => changeQty(line.variantId, qty)}
-                          labels={{ decrease: t.decrease, increase: t.increase }}
+                          labels={{ decrease: t.decrease(line.productName), increase: t.increase(line.productName) }}
                         />
                         <button
                           ref={(el) => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { createCategory, type CategoryErrorKey } from "@/app/actions/admin/categories";
 import { Button } from "@/components/ui/button";
 import { Field, TextInput } from "@/components/ui/form-field";
@@ -16,6 +16,13 @@ export function CategoriesAddForm() {
   const [error, setError] = useState<CategoryErrorKey | null>(null);
   const [added, setAdded] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+
+  // The confirmation fades after a few seconds, so it doesn't sit beside later renames and deletes as if current.
+  useEffect(() => {
+    if (!added) return;
+    const id = window.setTimeout(() => setAdded(""), 5000);
+    return () => window.clearTimeout(id);
+  }, [added]);
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -51,6 +58,7 @@ export function CategoriesAddForm() {
             onChange={(e) => {
               setName(e.target.value);
               if (error) setError(null);
+              if (added) setAdded("");
             }}
             placeholder={t.add.placeholder}
             maxLength={50}

@@ -4,8 +4,8 @@ import { UspItem } from "./usp-item";
 
 type Usp = { icon: LucideIcon; label: string };
 
-/** How many times the three items repeat inside each half, so wide screens never show the seam. */
-const REPEAT = 2;
+/** Items per half of the track (two copies of three items), so wide screens never show the seam, however few items there are. */
+const PER_HALF = 6;
 
 /**
  * pen: USP Strip (F2zhze) on bg-card, 18px vertical padding, 56px between items —
@@ -15,7 +15,8 @@ const REPEAT = 2;
  * With reduced motion the strip is the static, centered row from the pen.
  */
 export function UspMarquee({ items, label, pauseLabel }: { items: Usp[]; label: string; pauseLabel: string }) {
-  const half = Array.from({ length: REPEAT }, () => items).flat();
+  const repeat = Math.max(2, Math.ceil(PER_HALF / Math.max(items.length, 1)));
+  const half = Array.from({ length: repeat }, () => items).flat();
 
   return (
     <section aria-label={label} className="w-full bg-card">

@@ -41,11 +41,24 @@ export type SettingsValues = {
   ewalletEnabled: boolean;
 };
 
+/**
+ * Per payment kind, the gateway's active channels by name (empty: none active), or null when the
+ * gateway doesn't list its channels (mock/demo), so the toggles keep their general description.
+ */
+export type GatewayChannels = Record<"va" | "retail" | "qris" | "ewallet", string[] | null>;
+
 const helperClasses = "text-[13px] leading-5 text-muted-foreground";
 
 /** pen: Admin / Store settings (j3evM). Every field maps to a store_settings column. */
-export function SettingsForm({ values }: { values: SettingsValues }) {
+export function SettingsForm({ values, gateway }: { values: SettingsValues; gateway: GatewayChannels }) {
   const t = useMessages(adminMessages).settings;
+  // What the gateway really offers for each kind, so the store isn't promised banks or wallets it can't take.
+  const channelSub = (kind: keyof GatewayChannels, general: string) => {
+    const names = gateway[kind];
+    if (names === null) return general;
+    if (names.length === 0) return t.notOnGateway;
+    return kind === "qris" ? general : t.gatewayList(names);
+  };
   const [state, formAction, pending] = useActionState<SettingsState, FormData>(saveStoreSettings, {
     status: "idle",
     errors: {},
@@ -261,20 +274,20 @@ export function SettingsForm({ values }: { values: SettingsValues }) {
 
         <SettingsSection id="settings-payments" title={t.payments} help={t.paymentsHelp}>
           <div className="flex w-full flex-col">
-            <PaymentToggle id="settings-va" name="vaEnabled" title={t.va} sub={t.vaSub} defaultChecked={values.vaEnabled} />
+            <PaymentToggle id="settings-va" name="vaEnabled" title={t.va} sub={channelSub("va", t.vaSub)} defaultChecked={values.vaEnabled} />
             <PaymentToggle
               id="settings-retail"
               name="retailEnabled"
               title={t.retail}
-              sub={t.retailSub}
+              sub={channelSub("retail", t.retailSub)}
               defaultChecked={values.retailEnabled}
             />
-            <PaymentToggle id="settings-qris" name="qrisEnabled" title={t.qris} sub={t.qrisSub} defaultChecked={values.qrisEnabled} />
+            <PaymentToggle id="settings-qris" name="qrisEnabled" title={t.qris} sub={channelSub("qris", t.qrisSub)} defaultChecked={values.qrisEnabled} />
             <PaymentToggle
               id="settings-ewallet"
               name="ewalletEnabled"
               title={t.ewallet}
-              sub={t.ewalletSub}
+              sub={channelSub("ewallet", t.ewalletSub)}
               defaultChecked={values.ewalletEnabled}
             />
           </div>

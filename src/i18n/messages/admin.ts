@@ -419,6 +419,9 @@ export const adminMessages = defineMessages({
       qrisSub: "Scan with any banking or e-wallet app",
       ewallet: "E-wallet",
       ewalletSub: "OVO, DANA and ShopeePay",
+      /** The gateway's active channels for a payment kind, e.g. "Mandiri, BNI and BRI". */
+      gatewayList: (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : (names[0] ?? "")),
+      notOnGateway: "Not active on the payment gateway yet, so checkout doesn't show it.",
       errors: {
         storeName: "Enter the store name.",
         city: "Enter the city.",
@@ -853,6 +856,8 @@ export const adminMessages = defineMessages({
       qrisSub: "Scan pakai aplikasi bank atau e-wallet apa saja",
       ewallet: "E-wallet",
       ewalletSub: "OVO, DANA dan ShopeePay",
+      gatewayList: (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} dan ${names.at(-1)}` : (names[0] ?? "")),
+      notOnGateway: "Belum aktif di payment gateway, jadi tidak muncul di checkout.",
       errors: {
         storeName: "Masukkan nama toko.",
         city: "Masukkan kota.",

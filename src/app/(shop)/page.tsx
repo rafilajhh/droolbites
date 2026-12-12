@@ -17,6 +17,8 @@ import { getLocale, getMessages } from "@/i18n/server";
 import { homeMessages } from "@/i18n/messages/home";
 import { storyMessages } from "@/i18n/messages/pages/story";
 import { getMenu } from "@/lib/catalog";
+import { PAYMENT_GROUPS, paymentKindEnabled } from "@/lib/order-status";
+import { getPaymentOptions } from "@/lib/payments";
 import { cn } from "@/lib/cn";
 import { formatRupiah } from "@/lib/format";
 import { getStoreSettings } from "@/lib/settings";
@@ -38,13 +40,25 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
  * pen: Landing page (syGdV). Content sections carry `section-y`; the tinted panels between
  * them (brownies, story, reviews) carry no outer padding, so every gap is one section-y.
  */
+/** How long the home page waits for the gateway's channel list (cached 10 min) before it goes by store settings alone. */
+const CHANNELS_WAIT_MS = 1500;
+
 export default async function HomePage() {
-  const [t, story, locale, menu, settings] = await Promise.all([
+  // The payment kinds checkout offers right now, like the FAQ: store settings plus the gateway's active channels.
+  // Started alongside the rest and capped, so a slow gateway never holds up the landing page.
+  const payments = getStoreSettings().then((s) =>
+    Promise.race([
+      getPaymentOptions(s).then(({ methods }) => methods),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), CHANNELS_WAIT_MS)),
+    ]),
+  );
+  const [t, story, locale, menu, settings, offered] = await Promise.all([
     getMessages(homeMessages),
     getMessages(storyMessages),
     getLocale(),
     getMenu(),
     getStoreSettings(),
+    payments,
   ]);
   const categories = toShopCategories(menu, locale);
   const products = categories.flatMap((c) => c.products);
@@ -56,10 +70,19 @@ export default async function HomePage() {
   const cookiesFrom = cookies.length ? Math.min(...cookies.map((p) => p.fromPrice)) : null;
   const directions = directionsUrl(settings);
 
+  const kinds = (["qris", "ewallet", "va"] as const).filter((kind) =>
+    offered === null
+      ? paymentKindEnabled(settings, kind)
+      : PAYMENT_GROUPS.some((group) => group.key === kind && group.methods.some((m) => offered.includes(m))),
+  );
+  const payKinds = kinds.map((kind) => t.usp.pay[kind]);
+  const payLabel =
+    payKinds.length > 1 ? `${t.usp.pay.lead} ${payKinds.slice(0, -1).join(", ")} ${t.usp.pay.or} ${payKinds.at(-1)}` : payKinds.length ? `${t.usp.pay.lead} ${payKinds[0]}` : null;
+
   const usps = [
     { icon: Truck, label: t.usp.delivery },
     { icon: Store, label: t.usp.pickup },
-    { icon: QrCode, label: t.usp.pay },
+    ...(payLabel ? [{ icon: QrCode, label: payLabel }] : []),
   ];
 
   return (

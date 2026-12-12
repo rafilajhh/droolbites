@@ -175,10 +175,13 @@ export async function requestPasswordReset(_prev: AuthState, formData: FormData)
     select: { id: true, fullName: true, email: true, passwordHash: true },
   });
   if (user) {
-    const token = await createResetToken(user);
-    const [lang, footer] = await Promise.all([getLocale(), emailFooter()]);
-    const link = appUrl(`/reset-password/${token}`);
-    await sendMail({ to: user.email, ...passwordResetEmail(lang, { name: user.fullName, link }, footer) });
+    // Sent after the response, so a known address answers as fast as an unknown one.
+    const lang = await getLocale();
+    deliverLater(async () => {
+      const [token, footer] = await Promise.all([createResetToken(user), emailFooter()]);
+      const link = appUrl(`/reset-password/${token}`);
+      await sendMail({ to: user.email, ...passwordResetEmail(lang, { name: user.fullName, link }, footer) });
+    });
   }
   // Same answer whether or not the account exists (no account enumeration).
   return { sent: true, values: { email }, attempt };

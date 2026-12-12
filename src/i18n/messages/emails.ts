@@ -50,7 +50,7 @@ export const emailMessages = defineMessages({
         va: (amount: string) => [
           "In your banking app or at an ATM, choose Transfer › Virtual Account.",
           "Enter the number above.",
-          `Check that the name is Droolbites and the amount is ${amount}, then confirm.`,
+          `Check that the amount is exactly ${amount}, then confirm.`,
         ],
         retail: (store: string, amount: string) => [`At any ${store} cashier, say you'd like to make a payment and show the code above.`, `Pay ${amount} and keep the receipt.`],
         qris: (amount: string) => ["Tap PAY NOW to open the QR code.", `Scan it with any banking or e-wallet app and pay ${amount}.`],
@@ -235,7 +235,7 @@ export const emailMessages = defineMessages({
         va: (amount: string) => [
           "Di aplikasi bank atau ATM, pilih Transfer › Virtual Account.",
           "Masukkan nomor di atas.",
-          `Pastikan namanya Droolbites dan jumlahnya ${amount}, lalu konfirmasi.`,
+          `Pastikan jumlahnya tepat ${amount}, lalu konfirmasi.`,
         ],
         retail: (store: string, amount: string) => [`Di kasir ${store} mana saja, bilang mau bayar tagihan dan tunjukkan kode di atas.`, `Bayar ${amount} dan simpan struknya.`],
         qris: (amount: string) => ["Ketuk BAYAR SEKARANG untuk membuka kode QR.", `Pindai dengan aplikasi bank atau e-wallet apa saja, lalu bayar ${amount}.`],

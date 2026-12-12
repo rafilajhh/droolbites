@@ -20,7 +20,8 @@ export const homeMessages = defineMessages({
       pause: "Pause scrolling",
       delivery: "Delivery across Surabaya",
       pickup: "Pickup at Jl. Palem Sememi",
-      pay: "Pay by QRIS, e-wallet or transfer",
+      /** The payment kinds checkout offers right now (store settings plus the gateway's active channels). */
+      pay: { lead: "Pay by", qris: "QRIS", ewallet: "e-wallet", va: "bank transfer", or: "or" },
     },
     cookies: {
       eyebrow: "SOFT COOKIES",
@@ -118,7 +119,7 @@ export const homeMessages = defineMessages({
       pause: "Jeda teks berjalan",
       delivery: "Antar ke seluruh Surabaya",
       pickup: "Ambil di Jl. Palem Sememi",
-      pay: "Bayar pakai QRIS, e-wallet atau transfer",
+      pay: { lead: "Bayar pakai", qris: "QRIS", ewallet: "e-wallet", va: "transfer bank", or: "atau" },
     },
     cookies: {
       eyebrow: "SOFT COOKIES",

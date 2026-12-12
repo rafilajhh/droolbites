@@ -315,7 +315,7 @@ export const checkoutMessages = defineMessages({
           steps: [
             "Open BCA mobile and choose m-Transfer › BCA Virtual Account.",
             "Enter the virtual account number above.",
-            `Check that the name is Droolbites and the amount is ${amount}.`,
+            `Check that the amount is exactly ${amount}.`,
             "Enter your PIN to confirm.",
           ],
         },
@@ -351,7 +351,7 @@ export const checkoutMessages = defineMessages({
           steps: [
             "Open Livin' and choose Bayar › E-commerce.",
             `Enter the virtual account number ${va}.`,
-            `Check that the name is Droolbites and the amount is ${amount}.`,
+            `Check that the amount is exactly ${amount}.`,
             "Enter your PIN to confirm.",
           ],
         },
@@ -378,7 +378,7 @@ export const checkoutMessages = defineMessages({
           steps: [
             "Open BNI Mobile Banking and choose Transfer › Virtual Account Billing.",
             `Enter the virtual account number ${va}.`,
-            `Check that the name is Droolbites and the amount is ${amount}.`,
+            `Check that the amount is exactly ${amount}.`,
             "Enter your transaction password to confirm.",
           ],
         },
@@ -405,7 +405,7 @@ export const checkoutMessages = defineMessages({
           steps: [
             "Open BRImo and choose BRIVA.",
             `Enter the virtual account number ${va}.`,
-            `Check that the name is Droolbites and the amount is ${amount}.`,
+            `Check that the amount is exactly ${amount}.`,
             "Enter your PIN to confirm.",
           ],
         },
@@ -432,7 +432,7 @@ export const checkoutMessages = defineMessages({
           steps: [
             `Open your ${bank} app and choose Transfer › Virtual Account.`,
             `Enter the virtual account number ${va}.`,
-            `Check that the name is Droolbites and the amount is ${amount}.`,
+            `Check that the amount is exactly ${amount}.`,
             "Enter your PIN to confirm.",
           ],
         },
@@ -469,7 +469,7 @@ export const checkoutMessages = defineMessages({
           title: `${name} app`,
           steps: [
             `Tap Open ${name} above. It opens the ${name} app or page.`,
-            `Check that the merchant is Droolbites and the amount is ${amount}.`,
+            `Check that the amount is exactly ${amount}.`,
             "Confirm with your PIN.",
             "Come back to this page. It updates as soon as the payment arrives.",
           ],
@@ -480,7 +480,7 @@ export const checkoutMessages = defineMessages({
           title: "OVO app",
           steps: [
             "Open the OVO app on your phone and check the notifications.",
-            `Open the payment request from Droolbites for ${amount}.`,
+            `Open the payment request for ${amount}.`,
             "Tap Pay and confirm with your security code.",
             "If the request timed out, choose Change method and try again.",
           ],
@@ -492,7 +492,7 @@ export const checkoutMessages = defineMessages({
           steps: [
             "Open an app that supports QRIS (GoPay, OVO, DANA, ShopeePay or your bank app).",
             "Choose Scan or Pay and point your camera at the QR code above.",
-            `Check that the merchant is Droolbites and the amount is ${amount}.`,
+            `Check that the amount is exactly ${amount}.`,
             "Confirm the payment.",
           ],
         },
@@ -799,7 +799,7 @@ export const checkoutMessages = defineMessages({
           steps: [
             "Buka BCA mobile dan pilih m-Transfer › BCA Virtual Account.",
             "Masukkan nomor virtual account di atas.",
-            `Pastikan namanya Droolbites dan jumlahnya ${amount}.`,
+            `Pastikan jumlahnya tepat ${amount}.`,
             "Masukkan PIN untuk konfirmasi.",
           ],
         },
@@ -835,7 +835,7 @@ export const checkoutMessages = defineMessages({
           steps: [
             "Buka Livin' dan pilih Bayar › E-commerce.",
             `Masukkan nomor virtual account ${va}.`,
-            `Pastikan namanya Droolbites dan jumlahnya ${amount}.`,
+            `Pastikan jumlahnya tepat ${amount}.`,
             "Masukkan PIN untuk konfirmasi.",
           ],
         },
@@ -862,7 +862,7 @@ export const checkoutMessages = defineMessages({
           steps: [
             "Buka BNI Mobile Banking dan pilih Transfer › Virtual Account Billing.",
             `Masukkan nomor virtual account ${va}.`,
-            `Pastikan namanya Droolbites dan jumlahnya ${amount}.`,
+            `Pastikan jumlahnya tepat ${amount}.`,
             "Masukkan password transaksi untuk konfirmasi.",
           ],
         },
@@ -889,7 +889,7 @@ export const checkoutMessages = defineMessages({
           steps: [
             "Buka BRImo dan pilih BRIVA.",
             `Masukkan nomor virtual account ${va}.`,
-            `Pastikan namanya Droolbites dan jumlahnya ${amount}.`,
+            `Pastikan jumlahnya tepat ${amount}.`,
             "Masukkan PIN untuk konfirmasi.",
           ],
         },
@@ -916,7 +916,7 @@ export const checkoutMessages = defineMessages({
           steps: [
             `Buka aplikasi ${bank} kamu dan pilih Transfer › Virtual Account.`,
             `Masukkan nomor virtual account ${va}.`,
-            `Pastikan namanya Droolbites dan jumlahnya ${amount}.`,
+            `Pastikan jumlahnya tepat ${amount}.`,
             "Masukkan PIN untuk konfirmasi.",
           ],
         },
@@ -953,7 +953,7 @@ export const checkoutMessages = defineMessages({
           title: `Aplikasi ${name}`,
           steps: [
             `Ketuk Buka ${name} di atas. Aplikasi atau halaman ${name} akan terbuka.`,
-            `Pastikan merchant-nya Droolbites dan jumlahnya ${amount}.`,
+            `Pastikan jumlahnya tepat ${amount}.`,
             "Konfirmasi dengan PIN kamu.",
             "Kembali ke halaman ini. Halaman ini otomatis berubah begitu pembayaran masuk.",
           ],
@@ -964,7 +964,7 @@ export const checkoutMessages = defineMessages({
           title: "Aplikasi OVO",
           steps: [
             "Buka aplikasi OVO di HP kamu dan cek notifikasi.",
-            `Buka permintaan pembayaran dari Droolbites sebesar ${amount}.`,
+            `Buka permintaan pembayaran sebesar ${amount}.`,
             "Ketuk Bayar lalu konfirmasi dengan kode keamanan.",
             "Kalau permintaannya kedaluwarsa, pilih Ganti metode dan coba lagi.",
           ],
@@ -976,7 +976,7 @@ export const checkoutMessages = defineMessages({
           steps: [
             "Buka aplikasi yang mendukung QRIS (GoPay, OVO, DANA, ShopeePay atau aplikasi bank).",
             "Pilih Scan atau Bayar lalu arahkan kamera ke kode QR di atas.",
-            `Pastikan merchant-nya Droolbites dan jumlahnya ${amount}.`,
+            `Pastikan jumlahnya tepat ${amount}.`,
             "Konfirmasi pembayaran.",
           ],
         },
