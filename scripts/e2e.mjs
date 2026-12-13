@@ -19,6 +19,9 @@ import { chromium } from "playwright";
 const BASE = (process.env.E2E_BASE ?? "http://localhost:3000").replace(/\/$/, "");
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MAILPIT = process.env.MAILPIT_URL ?? "http://localhost:8025";
+// A production build never mails reserved test domains (src/lib/mail.ts), so a run against one needs another
+// domain here; keep its SMTP on Mailpit so nothing leaves the machine.
+const MAIL_DOMAIN = process.env.E2E_MAIL_DOMAIN ?? "example.test";
 const RUN = Date.now().toString(36);
 const rp = (n) => "Rp" + Math.round(n).toLocaleString("id-ID");
 const sha = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
@@ -532,6 +535,8 @@ try {
     await page.goto("/checkout");
     await settle(page);
     await page.locator('input[name="fulfilment"][value="delivery"]').check({ force: true });
+    // Before the pin: the city follows the pin once the map has looked its address up.
+    assert((await page.locator("#checkout-city").inputValue()) === "Surabaya", "city field is not prefilled with Surabaya");
     // Delivery needs a pin: tap the map just south-east of the store (inside the delivery radius).
     const map = page.locator(".leaflet-container").first();
     const box = await map.boundingBox();
@@ -542,7 +547,6 @@ try {
     await page.locator("#checkout-email").fill("alya@email.com");
     await page.locator("#checkout-fullName").fill("Alya Rahmawati");
     await page.locator("#checkout-street").fill("Jl. Test E2E 1");
-    assert((await page.locator("#checkout-city").inputValue()) === "Surabaya", "city field is not prefilled with Surabaya");
     await page.locator("#checkout-postal").fill("60111");
     // Phone is required (e-wallets need it) and must be an Indonesian mobile number.
     await page.locator("#checkout-phone").fill("");
@@ -557,7 +561,7 @@ try {
     await Promise.all([page.waitForURL(/\/checkout\/payment/, { timeout: 60_000 }), page.locator("form button[type=submit]").first().click()]);
     await settle(page);
     await page.locator('input[name="method"][value="bca_va"]').check({ force: true });
-    await Promise.all([page.waitForURL(/\/checkout\/pay\//, { timeout: 60_000 }), page.locator("[data-pinned-bar] button[type=submit]").click()]);
+    await Promise.all([page.waitForURL(/\/checkout\/pay\//, { timeout: 60_000 }), page.locator("[data-pinned-bar] button[type=submit]:not([name=demo])").click()]);
     orderNumber = new URL(page.url()).pathname.split("/").pop();
     assert(/^DB-\d+$/.test(orderNumber), `order number from URL: ${orderNumber}`);
     undo.push(async () => {
@@ -1142,7 +1146,7 @@ try {
     if (ids.length) await fetch(`${MAILPIT}/api/v1/messages`, { method: "DELETE", headers: { "content-type": "application/json" }, body: JSON.stringify({ IDs: ids }) });
     return ids.length;
   };
-  const closedEmail = `e2e-closed-${RUN}@example.test`;
+  const closedEmail = `e2e-closed-${RUN}@${MAIL_DOMAIN}`;
   const checkoutCtx = await newCtx();
   undo.push(async () => {
     await checkoutCtx.close().catch(() => {});
@@ -1168,7 +1172,7 @@ try {
       await settle(payPage);
       const notice = (await payPage.locator("#payment-closed").innerText()).replace(/\s+/g, " ");
       assert(/We're closed right now\. Orders open again tomorrow \(\w+\) at 07:00\. Open 07:00–21:00 WIB · last order 20:30\./.test(notice), `notice: ${notice}`);
-      const pay = payPage.locator("[data-pinned-bar] button[type=submit]");
+      const pay = payPage.locator("[data-pinned-bar] button[type=submit]:not([name=demo])");
       assert(await pay.isDisabled(), "PAY enabled while closed");
       const skip = payPage.getByRole("button", { name: "PAY INSTANTLY", exact: true });
       if (await skip.count()) assert(await skip.isDisabled(), "PAY INSTANTLY enabled while closed");
@@ -1183,7 +1187,7 @@ try {
       const details = await open(checkoutCtx, "/checkout");
       await settle(details);
       const detailsNotice = await details.locator("#checkout-closed").isVisible();
-      const cont = await details.locator("[data-pinned-bar] button[type=submit]").isDisabled();
+      const cont = await details.locator("[data-pinned-bar] button[type=submit]:not([name=demo])").isDisabled();
       await details.close();
       assert(detailsNotice && cont, `details step: notice ${detailsNotice}, Continue disabled ${cont}`);
       return `"${notice}"; refused server-side, 0 orders`;
@@ -1200,7 +1204,7 @@ try {
     assert(main.includes(`Closed Test · 0812-3456-7890 · ${closedEmail}`), "contact row lacks name · phone · email");
     assert((await payPage.locator("#payment-closed").count()) === 0, "closed notice while open");
     await payPage.locator('input[name="method"][value="bca_va"]').check({ force: true });
-    const label = await payPage.locator("[data-pinned-bar] button[type=submit]").innerText();
+    const label = await payPage.locator("[data-pinned-bar] button[type=submit]:not([name=demo])").innerText();
     const hints = await payPage.getByText(/^\+ Rp[\d.]+ service fee$/).count();
     const note = (await payPage.locator("#payment-fee-note").count()) ? await payPage.locator("#payment-fee-note").innerText() : null;
     if (note === null) {
@@ -1214,7 +1218,7 @@ try {
 
   // A paid guest order (no account) for the lookup, success page and claim, plus one with the same email
   // that already belongs to Alya: the claim must leave that one alone.
-  const guestEmail = `e2e-guest-${RUN}@example.test`;
+  const guestEmail = `e2e-guest-${RUN}@${MAIL_DOMAIN}`;
   async function guestOrder(userId) {
     const max = (await one("SELECT MAX(CAST(SUBSTRING(order_number, 4) AS UNSIGNED)) n FROM orders WHERE order_number LIKE 'DB-%'")).n ?? 0;
     const number = `DB-${String(Number(max) + 1).padStart(4, "0")}`;
@@ -1254,7 +1258,7 @@ try {
       await sleep(300);
       return page.locator("#find-order-sent").innerText();
     };
-    const wrongEmail = await submit(guestA.number, `nobody-${RUN}@example.test`);
+    const wrongEmail = await submit(guestA.number, `nobody-${RUN}@${MAIL_DOMAIN}`);
     const unknown = await submit("DB-999999999", guestEmail);
     // Lowercase number without the zeros, email in capitals: still a match.
     const match = await submit(guestA.number.toLowerCase().replace(/-0+/, " "), guestEmail.toUpperCase());
@@ -1271,7 +1275,7 @@ try {
     }
     await sleep(1500); // a stray second email (from the unknown-number try) would have arrived by now
     mails = (await mailsTo(guestEmail)).filter((m) => m.Subject === subject);
-    const others = (await mailsTo(`nobody-${RUN}@example.test`)).length;
+    const others = (await mailsTo(`nobody-${RUN}@${MAIL_DOMAIN}`)).length;
     assert(mails.length === 1 && others === 0, `${mails.length} link email(s) to the order's address, ${others} to the wrong one`);
     const body = await (await fetch(`${MAILPIT}/api/v1/message/${mails[0].ID}`)).json();
     const link = body.Text.match(new RegExp(`https?://\\S+/orders/${guestA.number}\\?t=\\S+`))?.[0];
@@ -1310,7 +1314,7 @@ try {
 
   // US-010.5–7: the guest signs up with a password (the claim link is emailed); a second account
   // ("another account", whose sign-up name looks like a link) must not be able to take the orders.
-  const otherEmail = `e2e-other-${RUN}@example.test`;
+  const otherEmail = `e2e-other-${RUN}@${MAIL_DOMAIN}`;
   undo.push(async () => {
     const r = await q("DELETE FROM users WHERE email=?", [otherEmail]);
     const mails = await deleteMailsTo(otherEmail).catch(() => 0);

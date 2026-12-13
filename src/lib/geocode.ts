@@ -84,11 +84,13 @@ function cleanCity(s: string) {
 const comparable = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 /**
- * The city or regency of a result: city, town, municipality, regency, then county. A city/town/
- * municipality tag that is also the result's kelurahan is skipped: OpenStreetMap sometimes files a
- * kelurahan as the city (Alun-Alun Bundar Malang comes back with "city": "Kiduldalem"). Kecamatan
- * names are not compared, because many regencies share their name with a kecamatan (Kec. Sidoarjo
- * in Kab. Sidoarjo), and a regency or county is always trusted. Then a "Kota …" or "Kabupaten …"
+ * The city or regency of a result: city, regency, county, then town and municipality. The last two
+ * only count when nothing above them is named: inside a regency they are the kecamatan (Berbek is
+ * "municipality": "Waru", "county": "Sidoarjo"). A city/town/municipality tag that is also the
+ * result's kelurahan is skipped: OpenStreetMap sometimes files a kelurahan as the city (Alun-Alun
+ * Bundar Malang comes back with "city": "Kiduldalem"). Kecamatan names are not compared, because
+ * many regencies share their name with a kecamatan (Kec. Sidoarjo in Kab. Sidoarjo), and a regency
+ * or county is always trusted. Then a "Kota …" or "Kabupaten …"
  * part of the full address is used, else null (unknown).
  */
 function cityOf(p: NominatimPlace): string | null {
@@ -100,10 +102,10 @@ function cityOf(p: NominatimPlace): string | null {
   );
   for (const [tagged, trusted] of [
     [a.city, false],
-    [a.town, false],
-    [a.municipality, false],
     [a.regency, true],
     [a.county, true],
+    [a.town, false],
+    [a.municipality, false],
   ] as const) {
     if (!tagged) continue;
     const city = cleanCity(tagged);
