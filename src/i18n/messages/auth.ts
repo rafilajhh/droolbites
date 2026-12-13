@@ -153,7 +153,7 @@ export const authMessages = defineMessages({
       pending: "SEDANG MASUK…",
       switchText: "Belum punya akun?",
       switchLink: "Buat akun",
-      guestText: "Pesan tanpa akun?",
+      guestText: "Pernah pesan tanpa akun?",
       guestLink: "Cari pesananmu",
     },
     signUp: {

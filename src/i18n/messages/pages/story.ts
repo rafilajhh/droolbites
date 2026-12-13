@@ -77,7 +77,7 @@ export const storyMessages = defineMessages({
       "Awalnya cuma satu oven, Olivia, dan seloyang cookies chocolate chunk yang dipanggang di rumah untuk kantin sekolah. Dua tahun kemudian pesanan datang dari seluruh Surabaya, dan loyang pertama tetap keluar oven jam 06:00.",
 
     timelineTitle: "Dari dapur rumah sampai ke mejamu.",
-    timelineSub: "Jalannya masih sama, adonan cookies-nya nggak ada habisnya.",
+    timelineSub: "Masih di jalan yang sama, adonan cookies-nya nggak ada habisnya.",
     timeline: [
       {
         year: "2024",

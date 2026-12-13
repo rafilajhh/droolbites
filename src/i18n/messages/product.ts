@@ -73,7 +73,7 @@ export const productMessages = defineMessages({
       count: (n: number) => `${n} ulasan`,
     },
     reviews: {
-      title: "Kata yang sudah coba",
+      title: "Kata mereka yang sudah coba",
       stars: (n: number) => `${n} dari 5 bintang`,
     },
     alsoLike: "Mungkin kamu juga suka",

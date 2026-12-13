@@ -51,7 +51,7 @@ const BAKE_ALLERGENS: Text = {
 };
 const TIRAMISU_ALLERGENS = (caffeine: Text): Text => ({
   en: `Contains wheat (gluten), egg and milk. ${caffeine.en} ${NUT_KITCHEN.en}`,
-  id: `Mengandung gandum (gluten), telur dan susu. ${caffeine.id} ${NUT_KITCHEN.id}`,
+  id: `Mengandung gandum (gluten), telur, dan susu. ${caffeine.id} ${NUT_KITCHEN.id}`,
 });
 
 export const productContent: Record<string, ProductContent> = {
@@ -150,7 +150,7 @@ export const productContent: Record<string, ProductContent> = {
     },
     long: {
       en: "Coffee-soaked sponge layered with mascarpone cream, chilled overnight and finished with a thick dusting of cocoa.",
-      id: "Lapisan bolu yang direndam kopi dan krim mascarpone, didinginkan semalaman, lalu ditaburi kakao tebal-tebal.",
+      id: "Bolu yang direndam kopi, dilapisi krim mascarpone, didinginkan semalaman, lalu ditaburi kakao tebal-tebal.",
     },
     ingredients: {
       en: "Mascarpone, fresh cream, ladyfinger sponge (wheat flour, eggs, sugar), espresso, egg yolks, sugar, cocoa powder. No alcohol.",
@@ -170,7 +170,7 @@ export const productContent: Record<string, ProductContent> = {
     },
     long: {
       en: "Matcha-soaked sponge layered with mascarpone cream, chilled overnight and finished with a bright layer of matcha.",
-      id: "Lapisan bolu yang direndam matcha dan krim mascarpone, didinginkan semalaman, lalu ditaburi matcha.",
+      id: "Bolu yang direndam matcha, dilapisi krim mascarpone, didinginkan semalaman, lalu ditaburi matcha.",
     },
     ingredients: {
       en: "Mascarpone, fresh cream, ladyfinger sponge (wheat flour, eggs, sugar), milk, egg yolks, sugar, Japanese matcha powder. No alcohol.",

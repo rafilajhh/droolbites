@@ -93,7 +93,7 @@ export const ordersMessages = defineMessages({
       awaiting: (when: string) => `Bayar sebelum ${when} WIB supaya pesananmu terkonfirmasi, ya.`,
       confirming:
         "Toko mengecek setiap pesanan baru sebelum dipanggang, biasanya dalam 30 menit selama jam buka. Kami kabari lewat email begitu pesananmu diterima.",
-      bakingDelivery: "Pesananmu sudah diterima dan sedang dipanggang. Kalau sudah diantar, kami kabari lewat email.",
+      bakingDelivery: "Pesananmu sudah diterima dan sedang dipanggang. Begitu kurir berangkat, kami kabari lewat email.",
       bakingPickup: "Pesananmu sudah diterima dan sedang dipanggang. Kalau sudah siap diambil, kami kabari lewat email.",
       out: "Kurir sudah di jalan. Nikmati selagi masih lembut, ya!",
       ready: "Pesananmu sudah dikemas dan menunggumu di toko.",
@@ -116,7 +116,7 @@ export const ordersMessages = defineMessages({
     cancelledPaidBody: "Pesanan ini dibatalkan dan pembayaranmu sudah kami terima.",
     declinedBody: (why: string) => `Toko belum bisa menerima pesanan ini: ${why}.`,
     storeCancelledBody: (why: string) => `Toko terpaksa membatalkan pesanan ini: ${why}.`,
-    refundPromise: "Kami akan menghubungimu dalam 1×24 jam untuk mengembalikan dana penuh.",
+    refundPromise: "Kami akan menghubungimu dalam 1×24 jam untuk mengembalikan danamu secara penuh.",
     refundedOn: (when: string) => `Pembayaranmu sudah dikembalikan pada ${when} WIB.`,
     questions: "Hubungi kami kalau ada pertanyaan.",
     stepAt: (when: string) => `${when} WIB`,

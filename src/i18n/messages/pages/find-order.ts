@@ -28,7 +28,7 @@ export const findOrderMessages = defineMessages({
     metaTitle: "Cari pesananmu",
     eyebrow: "CEK PESANAN",
     title: "Cari pesananmu",
-    sub: "Pesan tanpa akun? Masukkan nomor pesanan dan email yang kamu pakai saat checkout, nanti kami kirim link pesananmu lewat email.",
+    sub: "Pernah pesan tanpa akun? Masukkan nomor pesanan dan email yang kamu pakai saat checkout, nanti kami kirim link pesananmu lewat email.",
     orderNumber: "Nomor pesanan",
     orderNumberPlaceholder: "mis. DB-0042",
     orderNumberHelper: "Ada di email konfirmasi pesananmu.",

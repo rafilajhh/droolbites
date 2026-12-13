@@ -164,7 +164,7 @@ export const careersMessages = defineMessages({
       {
         title: "Lampirkan pelengkapnya",
         body: () =>
-          "Tambahkan perkenalan singkat, plus CV, pengalaman, atau jam kerja yang kamu bisa kalau ada.",
+          "Tulis perkenalan singkat. Kalau ada, sertakan juga CV, pengalaman, dan jam kerja yang kamu bisa.",
       },
     ],
   },

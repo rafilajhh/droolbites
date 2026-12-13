@@ -166,7 +166,7 @@ export const policyMessages = defineMessages({
       sections: [
         {
           id: "delivery-availability",
-          title: "Ongkos kirim dan waktu",
+          title: "Ongkir dan waktu pengantaran",
           body: (c: PolicyContact) =>
             `Kami mengantar sampai ${c.maxKm} km dari toko, dihitung lewat jalan. Ongkirnya ikut jarak: ${c.deliveryFee} untuk ${c.baseKm} km pertama, lalu ${c.perKm} untuk tiap km berikutnya. Tandai alamatmu di peta saat checkout, nanti jarak dan ongkirnya kelihatan sebelum kamu bayar. Kalau lebih dari ${c.maxKm} km, ambil di toko saja, gratis. Pesanan kami siapkan selama jam buka, dan halaman pesananmu menunjukkan kalau pesanannya sedang diantar. Butuh sampai di tanggal atau jam tertentu? Hubungi kami dulu.`,
         },
@@ -214,7 +214,7 @@ export const policyMessages = defineMessages({
           id: "sharing-and-payments",
           title: "Dibagikan ke siapa",
           body: () =>
-            "Layanan pengiriman menerima data penerima yang dibutuhkan untuk mengantar pesanan. Layanan pembayaran memproses data yang dibutuhkan metode bayar pilihanmu, sesuai kebijakan privasi mereka sendiri. Mau tahu layanan apa yang dipakai untuk pesananmu? Hubungi kami.",
+            "Layanan pengiriman menerima data penerima yang dibutuhkan untuk mengantar pesanan. Layanan pembayaran memproses data yang dibutuhkan metode bayar pilihanmu. Cara mereka memprosesnya dijelaskan di kebijakan privasi mereka. Mau tahu layanan apa yang dipakai untuk pesananmu? Hubungi kami.",
         },
         {
           id: "keeping-your-information",
@@ -226,7 +226,7 @@ export const policyMessages = defineMessages({
           id: "your-rights-and-choices",
           title: "Hak dan pilihanmu",
           body: (c: PolicyContact) =>
-            `Kamu bisa minta melihat, menyalin, atau membetulkan data pribadimu. Kamu juga bisa minta datanya dihapus atau menarik persetujuan, sesuai hukum yang berlaku. Untuk itu, atau untuk berhenti menerima kabar menu, email ${c.email}. Jangan sertakan kata sandi atau data pembayaranmu.`,
+            `Kamu bisa minta akses ke data pribadimu, minta salinannya, atau minta datanya dibetulkan. Kamu juga bisa minta datanya dihapus atau menarik persetujuan, sesuai hukum yang berlaku. Untuk itu, atau untuk berhenti menerima kabar menu, email ${c.email}. Jangan sertakan kata sandi atau data pembayaranmu.`,
         },
       ],
     },

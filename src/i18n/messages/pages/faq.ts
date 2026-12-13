@@ -85,7 +85,7 @@ export const faqMessages = defineMessages({
                   c.tiramisu ? `${enWord(c.tiramisu)} ${c.tiramisu === 1 ? "type" : "types"} of tiramisu (${names.tiramisu})` : "",
                 ],
                 "and",
-              )}. Every cookie is thick, soft in the middle and sold by the piece, so you can mix flavors in one order. Tiramisu comes as single portions of soaked sponge layered with mascarpone cream and chilled overnight.`,
+              )}.${c.cookies ? " Every cookie is thick, soft in the middle and sold by the piece, so you can mix flavors in one order." : ""}${c.tiramisu ? " Tiramisu comes as single portions of soaked sponge layered with mascarpone cream and chilled overnight." : ""}`,
           },
           {
             q: "What brownie sizes are available?",
@@ -200,7 +200,7 @@ export const faqMessages = defineMessages({
                   c.tiramisu ? `${idWord(c.tiramisu)} jenis tiramisu (${names.tiramisu})` : "",
                 ],
                 "dan",
-              )}. Cookies-nya tebal, lembut di tengah, dan dijual per buah, jadi bebas campur rasa dalam satu pesanan. Tiramisu dijual per porsi: bolu yang direndam, dilapisi krim mascarpone, lalu didinginkan semalaman.`,
+              )}.${c.cookies ? " Cookies-nya tebal, lembut di tengah, dan dijual per buah, jadi bebas campur rasa dalam satu pesanan." : ""}${c.tiramisu ? " Tiramisu dijual per porsi: bolu yang direndam, dilapisi krim mascarpone, lalu didinginkan semalaman." : ""}`,
           },
           {
             q: "Brownies-nya ada ukuran apa saja?",
@@ -237,7 +237,7 @@ export const faqMessages = defineMessages({
           {
             q: "Jam berapa tokonya buka?",
             a: (f: FaqFacts) =>
-              `${f.hours} WIB. Loyang pertama keluar dari oven jam 06:00, lalu pesanan bisa diambil atau diantar mulai ${f.opensAt}. Yang ambil di toko bisa datang kapan saja selama jam buka.`,
+              `${f.hours} WIB. Loyang pertama keluar dari oven jam 06:00, lalu pesanan bisa diambil atau diantar mulai ${f.opensAt}. Pesanan yang sudah siap bisa diambil selama jam buka.`,
           },
           {
             q: "Kalau mau tanya soal pesanan, ke mana?",
@@ -252,7 +252,7 @@ export const faqMessages = defineMessages({
           {
             q: "Gimana cara menyimpan dessert-nya?",
             a: () =>
-              "Cookies tahan 3 hari di toples kedap udara pada suhu ruang. Hangatkan 10 detik biar tengahnya lembut lagi. Brownies tahan 4 hari di suhu ruang atau seminggu di kulkas. Tiramisu harus masuk kulkas dan habiskan dalam 2 hari.",
+              "Cookies tahan 3 hari di toples kedap udara pada suhu ruang. Hangatkan 10 detik biar tengahnya lembut lagi. Brownies tahan 4 hari di suhu ruang atau seminggu di kulkas. Tiramisu harus disimpan di kulkas dan dihabiskan dalam 2 hari.",
           },
           {
             q: "Info bahan dan alergennya ada di mana?",

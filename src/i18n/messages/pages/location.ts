@@ -138,7 +138,7 @@ export const locationMessages = defineMessages({
 
     ctaTitle: "Pesan dulu, ambil masih hangat.",
     ctaBody: (fee: string | null, maxKm: number) =>
-      `Pilih ambil di toko saat checkout, nanti pesananmu sudah dikemas waktu kamu datang. Ambil di toko gratis${fee === null ? "" : `. Kalau mau diantar, ongkirnya mulai ${fee}, sampai ${maxKm} km dari toko`}.`,
+      `Pilih ambil di toko saat checkout, nanti pesananmu sudah dikemas waktu kamu datang. Ambil di toko gratis${fee === null ? "" : `. Kalau mau diantar, ongkirnya mulai ${fee}, maksimal ${maxKm} km dari toko`}.`,
     pickupCutoff: (time: string) => `Pesanan ambil di toko ditutup pukul ${time}, 30 menit sebelum toko tutup.`,
     ctaOrder: "PESAN UNTUK DIAMBIL",
     ctaCall: "TELEPON TOKO",
