@@ -64,12 +64,12 @@ const productSchema = z.object({
     .min(1),
 });
 
-async function uniqueSlug(name: string, ownId: bigint | null) {
+async function uniqueSlug(name: string) {
   const base = slugify(name);
   for (let n = 1; ; n++) {
     const slug = n === 1 ? base : `${base}-${n}`;
     const taken = await db.product.findUnique({ where: { slug }, select: { id: true } });
-    if (!taken || taken.id === ownId) return slug;
+    if (!taken) return slug;
   }
 }
 
@@ -182,8 +182,9 @@ export async function saveProduct(_prev: ProductFormState, formData: FormData): 
   if (!parsed.success || Object.keys(errors).length > 0) return { status: "error", errors };
   const data = parsed.data;
 
-  const slug =
-    existing && existing.name === data.name ? existing.slug : await uniqueSlug(data.name, existing?.id ?? null);
+  // Set once, at creation: shared links, ingredients, reviews and the home page sections key on it,
+  // so a rename changes only the name people see.
+  const slug = existing?.slug ?? (await uniqueSlug(data.name));
 
   let imageUrl = existing?.imageUrl ?? null;
   let savedFile: string | null = null;

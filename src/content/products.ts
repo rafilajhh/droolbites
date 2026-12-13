@@ -219,14 +219,22 @@ export function localized(text: Text | undefined, locale: Locale): string | unde
   return text ? text[locale] : undefined;
 }
 
-/** Card description in the active language, falling back to the DB value. */
-export function productShort(slug: string, dbDescription: string | null, locale: Locale): string {
-  return productContent[slug]?.short?.[locale] ?? dbDescription ?? "";
+/**
+ * The description written in the admin, or null while the DB still holds the seeded English text
+ * (`short.en`). Once rewritten it replaces the copy above, in both languages.
+ */
+function adminDescription(slug: string, dbDescription: string | null) {
+  return dbDescription && dbDescription !== productContent[slug]?.short?.en ? dbDescription : null;
 }
 
-/** Detail paragraph in the active language, falling back to the DB value. */
+/** Card description in the active language; the DB value for products added or described in the admin. */
+export function productShort(slug: string, dbDescription: string | null, locale: Locale): string {
+  return adminDescription(slug, dbDescription) ?? productContent[slug]?.short?.[locale] ?? "";
+}
+
+/** Detail paragraph in the active language; the DB value for products added or described in the admin. */
 export function productLong(slug: string, dbDescription: string | null, locale: Locale): string {
-  return productContent[slug]?.long?.[locale] ?? productShort(slug, dbDescription, locale);
+  return adminDescription(slug, dbDescription) ?? productContent[slug]?.long?.[locale] ?? productShort(slug, dbDescription, locale);
 }
 
 /** Variant label shown in carts and orders, e.g. "1 piece" / "10 × 10 cm · 1 tray". */
