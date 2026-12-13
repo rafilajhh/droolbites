@@ -150,121 +150,121 @@ export const policyMessages = defineMessages({
     updated: (date: string) => `Terakhir diperbarui ${date}`,
     help: {
       title: "Masih butuh bantuan?",
-      body: "Kirim nomor pesanan dan sedikit cerita soal masalahnya. Selama toko buka, biasanya kami balas dalam satu jam, dan kebanyakan masalah beres di hari yang sama.",
+      body: "Kirim nomor pesananmu dan ceritakan masalahnya. Selama toko buka, biasanya kami balas dalam satu jam, dan kebanyakan beres hari itu juga.",
       whatsapp: "Chat lewat WhatsApp",
       email: "Kirim email",
       call: "Telepon kami",
     },
     privacyHelp: {
       title: "Ada pertanyaan soal datamu?",
-      body: "Tanyakan data apa saja yang kami simpan, atau minta untuk memperbaiki atau menghapusnya. Sebutkan email akunmu, dan kami balas selama toko buka, biasanya dalam satu jam.",
+      body: "Kamu boleh tanya data apa saja yang kami simpan, atau minta datanya dibetulkan atau dihapus. Sebutkan email akunmu. Selama toko buka, biasanya kami balas dalam satu jam.",
     },
     shipping: {
       title: "Kebijakan pengiriman",
-      sub: "Pengiriman, ambil di toko dan bantuan untuk pesananmu.",
-      metaDescription: "Cara kerja pengiriman dan ambil di toko Droolbites, ongkos kirim, perubahan pesanan dan bantuan.",
+      sub: "Soal pengantaran, ambil di toko, dan bantuan untuk pesananmu.",
+      metaDescription: "Cara pengantaran dan ambil di toko Droolbites, ongkir, perubahan pesanan, dan bantuan.",
       sections: [
         {
           id: "delivery-availability",
           title: "Ongkos kirim dan waktu",
           body: (c: PolicyContact) =>
-            `Kami mengantar sampai ${c.maxKm} km lewat jalan dari toko kami. Ongkir mengikuti jarak: ${c.deliveryFee} untuk ${c.baseKm} km pertama, lalu ${c.perKm} untuk setiap km berikutnya. Tandai alamatmu di peta saat checkout untuk melihat jarak dan ongkirnya sebelum bayar; lebih dari ${c.maxKm} km, pilih ambil di toko yang gratis. Kami menyiapkan pesanan selama jam buka, dan halaman pesananmu akan menunjukkan kapan pesanan sedang diantar. Hubungi kami jika butuh pesanan tiba pada tanggal atau jam tertentu.`,
+            `Kami mengantar sampai ${c.maxKm} km dari toko, dihitung lewat jalan. Ongkirnya ikut jarak: ${c.deliveryFee} untuk ${c.baseKm} km pertama, lalu ${c.perKm} untuk tiap km berikutnya. Tandai alamatmu di peta saat checkout, nanti jarak dan ongkirnya kelihatan sebelum kamu bayar. Kalau lebih dari ${c.maxKm} km, ambil di toko saja, gratis. Pesanan kami siapkan selama jam buka, dan halaman pesananmu menunjukkan kalau pesanannya sedang diantar. Butuh sampai di tanggal atau jam tertentu? Hubungi kami dulu.`,
         },
         {
           id: "store-pickup",
           title: "Ambil di toko",
           body: () =>
-            "Ambil di toko gratis. Pilih saat checkout lalu ambil pesananmu di kasir. Halaman pesananmu akan menunjukkan kapan pesanan siap diambil. Alamat, jam buka dan batas akhir pengambilan ada di halaman Lokasi.",
+            "Ambil di toko gratis. Pilih saat checkout, lalu ambil pesananmu di kasir. Kalau sudah siap, statusnya berubah di halaman pesananmu. Alamat, jam buka, dan batas jam pengambilan ada di halaman Lokasi.",
           link: { href: "/location", label: "Lihat lokasi dan jam buka" },
         },
         {
           id: "changes-to-your-order",
           title: "Perubahan pesanan",
           body: () =>
-            "Jika perlu mengubah alamat pengiriman atau pengaturan pengambilan, hubungi kami secepatnya dengan menyertakan nomor pesanan. Perubahan bergantung pada apakah pesanan sudah disiapkan atau sudah diserahkan ke layanan pengiriman.",
+            "Perlu ganti alamat atau cara ambil pesanan? Hubungi kami secepatnya dan sebutkan nomor pesanannya. Bisa atau tidaknya tergantung apakah pesanan sudah kami siapkan atau sudah dibawa kurir.",
         },
         {
           id: "if-something-goes-wrong",
           title: "Kalau ada yang tidak beres",
           body: () =>
-            "Pesanan rusak, kurang atau telat? Cara melaporkannya, juga soal ganti baru dan refund, semuanya ada di halaman retur & refund.",
+            "Pesanan rusak, kurang, atau telat? Cara melaporkannya, juga soal ganti baru dan refund, semuanya ada di halaman retur & refund.",
           link: { href: "/returns-refunds", label: "Buka retur & refund" },
         },
       ],
     },
     privacy: {
       title: "Kebijakan privasi",
-      sub: "Bagaimana informasi akun dan pesananmu digunakan.",
+      sub: "Untuk apa data akun dan pesananmu kami pakai.",
       metaDescription:
-        "Informasi apa yang dikumpulkan Droolbites, untuk apa kami menggunakannya, dengan siapa dibagikan dan pilihanmu.",
+        "Data apa yang dikumpulkan Droolbites, dipakai untuk apa, dibagikan ke siapa, dan apa saja pilihanmu.",
       sections: [
         {
           id: "information-we-collect",
-          title: "Informasi yang kami kumpulkan",
+          title: "Data yang kami kumpulkan",
           body: () =>
-            "Data yang kamu berikan bisa berupa nama, alamat email, nomor telepon, alamat pengiriman, serta produk dalam pesananmu. Data akun digunakan untuk akun dan riwayat pesananmu. Jika kamu berlangganan kabar menu, kamu memberikan alamat email untuk keperluan itu.",
+            "Data yang kamu berikan bisa berupa nama, alamat email, nomor telepon, alamat pengiriman, dan produk yang kamu pesan. Data akun dipakai untuk akun dan riwayat pesananmu. Kalau kamu berlangganan kabar menu, emailmu kami pakai untuk mengirimnya.",
         },
         {
           id: "why-we-use-it",
-          title: "Untuk apa kami menggunakannya",
+          title: "Dipakai untuk apa",
           body: () =>
-            "Kami menggunakan data akun dan pesanan untuk mengelola akunmu, memproses pembelian, mengatur pengiriman atau pengambilan, dan menjawab pertanyaanmu. Pemrosesan juga bisa diperlukan untuk memenuhi kewajiban pencatatan menurut hukum. Kabar menu dikirim atas persetujuanmu, yang bisa kamu tarik kapan saja.",
+            "Data akun dan pesanan kami pakai untuk mengelola akunmu, memproses pesanan, mengatur pengantaran atau pengambilan, dan menjawab pertanyaanmu. Sebagian data mungkin juga kami proses untuk memenuhi kewajiban pencatatan menurut hukum. Kabar menu hanya kami kirim kalau kamu setuju, dan kamu bisa berhenti kapan saja.",
         },
         {
           id: "sharing-and-payments",
-          title: "Berbagi data dan pembayaran",
+          title: "Dibagikan ke siapa",
           body: () =>
-            "Layanan pengiriman menerima data penerima yang diperlukan untuk mengantar pesanan. Layanan pembayaran menangani data yang dibutuhkan metode pembayaran pilihanmu; kebijakan privasi mereka menjelaskan pemrosesan mereka sendiri. Hubungi kami untuk info layanan yang digunakan untuk pesananmu.",
+            "Layanan pengiriman menerima data penerima yang dibutuhkan untuk mengantar pesanan. Layanan pembayaran memproses data yang dibutuhkan metode bayar pilihanmu, sesuai kebijakan privasi mereka sendiri. Mau tahu layanan apa yang dipakai untuk pesananmu? Hubungi kami.",
         },
         {
           id: "keeping-your-information",
-          title: "Penyimpanan informasimu",
+          title: "Berapa lama data disimpan",
           body: () =>
-            "Lama penyimpanan bergantung pada jenis catatan dan tujuannya, termasuk mengelola akunmu, menyelesaikan pesanan dan menangani pertanyaan pesanan. Sebagian catatan pesanan dan tagihan mungkin perlu disimpan untuk memenuhi kewajiban pencatatan menurut hukum. Hubungi kami untuk mengetahui lama penyimpanan catatan tertentu.",
+            "Lamanya tergantung jenis data dan gunanya, termasuk untuk mengelola akunmu, menyelesaikan pesanan, dan menjawab pertanyaan soal pesanan. Sebagian catatan pesanan dan tagihan mungkin perlu kami simpan untuk memenuhi kewajiban pencatatan menurut hukum. Mau tahu berapa lama data tertentu disimpan? Hubungi kami.",
         },
         {
           id: "your-rights-and-choices",
           title: "Hak dan pilihanmu",
           body: (c: PolicyContact) =>
-            `Kamu bisa meminta akses, salinan, atau koreksi data pribadimu. Kamu juga bisa meminta penghapusan atau menarik persetujuan, sesuai ketentuan hukum yang berlaku. Untuk mengajukan permintaan atau berhenti menerima kabar menu, email ${c.email}. Jangan sertakan kata sandi atau data pembayaranmu.`,
+            `Kamu bisa minta melihat, menyalin, atau membetulkan data pribadimu. Kamu juga bisa minta datanya dihapus atau menarik persetujuan, sesuai hukum yang berlaku. Untuk itu, atau untuk berhenti menerima kabar menu, email ${c.email}. Jangan sertakan kata sandi atau data pembayaranmu.`,
         },
       ],
     },
     returns: {
       title: "Retur & refund",
-      sub: "Cara meminta bantuan untuk pesanan, pembatalan atau refund.",
-      metaDescription: "Cara melaporkan masalah pesanan Droolbites, mengubah atau membatalkannya, dan cara kerja refund.",
+      sub: "Cara minta bantuan soal pesanan, pembatalan, atau refund.",
+      metaDescription: "Cara melaporkan masalah pesanan Droolbites, mengubah atau membatalkannya, dan cara refund-nya.",
       history: "LIHAT RIWAYAT PESANAN",
       sections: [
         {
           id: "problems-with-an-order",
           title: "Masalah dengan pesanan",
           body: () =>
-            "Jika ada item yang rusak, kurang atau berbeda dari yang dipesan, kabari kami dalam 24 jam setelah pesanan diantar atau diambil. Kirim nomor pesanan (formatnya seperti DB-0001) dan foto jelas produk beserta kemasannya.",
+            "Kalau ada yang rusak, kurang, atau beda dari yang dipesan, kabari kami dalam 24 jam setelah pesanan diantar atau diambil. Kirim nomor pesanannya (formatnya seperti DB-0001) dan foto produk yang jelas, lengkap dengan kemasannya.",
         },
         {
           id: "ask-us-to-check-it",
-          title: "Minta kami periksa",
+          title: "Minta kami cek",
           body: (c: PolicyContact) =>
-            `Email ${c.email} atau telepon ${c.phone}. Selama toko buka, kami balas dalam satu jam. Simpan produk dan kemasannya selama kami memeriksa masalahnya, agar kami bisa meminta detail tambahan bila perlu.`,
+            `Email ${c.email} atau telepon ${c.phone}. Selama toko buka, kami balas dalam satu jam. Simpan dulu produk dan kemasannya selama kami mengecek, siapa tahu kami perlu detail tambahan.`,
         },
         {
           id: "changes-and-cancellations",
           title: "Perubahan dan pembatalan",
           body: () =>
-            "Hubungi kami secepatnya jika perlu mengubah atau membatalkan pesanan. Kami akan mengecek status persiapan dan pengirimannya sebelum memastikan perubahan apa yang masih bisa dilakukan.",
+            "Mau mengubah atau membatalkan pesanan? Hubungi kami secepatnya. Kami cek dulu pesananmu sudah sampai tahap mana, baru kami kabari apa yang masih bisa diubah.",
         },
         {
           id: "refunds",
           title: "Refund",
           body: () =>
-            "Kalau kami yang salah, kami buatkan pengganti atau refund. Refund yang disetujui dikembalikan lewat metode pembayaran awal, dan lama dana masuk ke rekeningmu bergantung pada penyedia pembayaran.",
+            "Kalau kami yang salah, pesananmu kami ganti atau kami refund. Refund yang disetujui dikembalikan lewat metode pembayaran awal. Cepat lambatnya dana masuk tergantung penyedia pembayarannya.",
         },
         {
           id: "keep-your-order-details",
           title: "Simpan detail pesananmu",
           body: () =>
-            "Simpan konfirmasi pesanan dan bukti pembayaran sampai masalahnya selesai. Kamu bisa melihat nomor dan status pesanan di akunmu.",
+            "Simpan konfirmasi pesanan dan bukti bayar sampai masalahnya selesai. Nomor dan status pesanan bisa kamu lihat di akunmu.",
         },
       ],
     },

@@ -85,7 +85,7 @@ export const adminCategoriesMessages = defineMessages({
     rename: "GANTI NAMA",
     renameLabel: (name: string) => `Ganti nama ${name}`,
     newName: (name: string) => `Nama baru untuk ${name}`,
-    renameHelp: "Hanya namanya yang berubah; tautan menunya tetap sama.",
+    renameHelp: "Hanya namanya yang berubah, link menunya tetap sama.",
     save: "SIMPAN",
     saving: "MENYIMPAN…",
     cancel: "BATAL",
@@ -105,7 +105,7 @@ export const adminCategoriesMessages = defineMessages({
       lockedTitle: (name: string) => `${name} belum bisa dihapus`,
       lockedBody: (products: string) =>
         `Kategori ini masih punya ${products}. Pindahkan ke kategori lain atau hapus dulu produknya, lalu kembali ke sini.`,
-      lockedHint: "Cuma mau menyembunyikannya dari menu? Sembunyikan produknya: kategori tanpa produk yang tersedia tidak tampil di menu.",
+      lockedHint: "Cuma mau menyembunyikannya dari menu? Sembunyikan produknya. Kategori tanpa produk yang tersedia tidak tampil di menu.",
       products: (n: number) => `${n} produk`,
       someProducts: "produk",
       cancel: "BATAL",

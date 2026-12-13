@@ -87,9 +87,9 @@ export const adminCustomersMessages = defineMessages({
     viewOrdersLabel: (name: string) => `Lihat pesanan dari ${name}`,
     empty: "Tidak ada pelanggan yang cocok dengan pencarian ini.",
     emptyAll: "Belum ada akun pelanggan. Akun baru muncul di sini begitu ada yang mendaftar.",
-    note: "Pesanan tamu masuk ke akun setelah pelanggan mengonfirmasi link yang kami kirim lewat email. Tautan Pesanan menampilkan semua pesanan dengan email itu.",
+    note: "Pesanan tamu masuk ke akun setelah pelanggan mengonfirmasi link yang kami kirim lewat email. Link Pesanan menampilkan semua pesanan dengan email itu.",
     newsletterEmpty: "Tidak ada pendaftar newsletter yang cocok dengan pencarian ini.",
     newsletterEmptyAll: "Belum ada yang berlangganan newsletter.",
-    newsletterNote: "Pendaftar bisa keluar dari daftar lewat tautan berhenti berlangganan di setiap newsletter.",
+    newsletterNote: "Pendaftar bisa keluar dari daftar lewat link berhenti berlangganan di setiap newsletter.",
   },
 });

@@ -25,6 +25,11 @@ const EN_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "
 const ID_WORDS = ["tanpa", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh"];
 const enWord = (n: number) => EN_WORDS[n] ?? String(n);
 const idWord = (n: number) => ID_WORDS[n] ?? String(n);
+/** "a, b, and c" from the kinds on the menu; an empty one (a category with everything hidden) is left out. */
+const joinList = (items: string[], word: string) => {
+  const on = items.filter(Boolean);
+  return on.length > 2 ? `${on.slice(0, -1).join(", ")}, ${word} ${on.at(-1)}` : on.join(` ${word} `);
+};
 
 /** pen: FAQ (ouetk). Only the first answer is drawn; the rest follow how the shop works. */
 export const faqMessages = defineMessages({
@@ -73,12 +78,21 @@ export const faqMessages = defineMessages({
           {
             q: "What does Droolbites sell?",
             a: ({ counts: c, names }: FaqFacts) =>
-              `We offer ${enWord(c.cookies)} soft cookie ${c.cookies === 1 ? "flavor" : "flavors"} (${names.cookies}), fudgy brownies in ${enWord(c.brownieSizes)} ${c.brownieSizes === 1 ? "size" : "sizes"}, and ${enWord(c.tiramisu)} ${c.tiramisu === 1 ? "type" : "types"} of tiramisu (${names.tiramisu}). Every cookie is thick, soft in the middle and sold by the piece, so you can mix flavors in one order. Tiramisu comes as single portions of soaked sponge layered with mascarpone cream and chilled overnight.`,
+              `We offer ${joinList(
+                [
+                  c.cookies ? `${enWord(c.cookies)} soft cookie ${c.cookies === 1 ? "flavor" : "flavors"} (${names.cookies})` : "",
+                  c.brownieSizes ? `fudgy brownies in ${enWord(c.brownieSizes)} ${c.brownieSizes === 1 ? "size" : "sizes"}` : "",
+                  c.tiramisu ? `${enWord(c.tiramisu)} ${c.tiramisu === 1 ? "type" : "types"} of tiramisu (${names.tiramisu})` : "",
+                ],
+                "and",
+              )}. Every cookie is thick, soft in the middle and sold by the piece, so you can mix flavors in one order. Tiramisu comes as single portions of soaked sponge layered with mascarpone cream and chilled overnight.`,
           },
           {
             q: "What brownie sizes are available?",
             a: ({ counts: c, names }: FaqFacts) =>
-              `The same fudgy brownie comes in ${enWord(c.brownieSizes)} tray ${c.brownieSizes === 1 ? "size" : "sizes"}: ${names.brownieSizes}.`,
+              c.brownieSizes === 0
+                ? "Brownies are off the menu right now."
+                : `The same fudgy brownie comes in ${enWord(c.brownieSizes)} tray ${c.brownieSizes === 1 ? "size" : "sizes"}: ${names.brownieSizes}.`,
           },
         ],
       },
@@ -137,14 +151,14 @@ export const faqMessages = defineMessages({
   id: {
     metaTitle: "FAQ",
     metaDescription:
-      "Jawaban seputar dessert Droolbites, pengiriman dan ambil di toko, pembayaran, penyimpanan dan alergen.",
+      "Jawaban seputar dessert Droolbites, pengiriman dan ambil di toko, pembayaran, penyimpanan, dan alergen.",
     eyebrow: "FAQ",
-    title: "Ada pertanyaan? Kami punya jawabannya.",
+    title: "Yang sering ditanyakan.",
     contactTitle: "Masih penasaran?",
     whatsapp: "Chat lewat WhatsApp",
     picks: {
       title: "Bingung mulai dari mana?",
-      sub: "Tiga cookies yang bikin pelanggan setia kami balik lagi, kata mereka sendiri.",
+      sub: "Tiga cookies yang bikin orang balik lagi, menurut mereka sendiri.",
       link: "Lihat semua menu",
       from: (price: string) => `Mulai ${price}`,
       reviews: {
@@ -179,12 +193,21 @@ export const faqMessages = defineMessages({
           {
             q: "Droolbites jual apa saja?",
             a: ({ counts: c, names }: FaqFacts) =>
-              `Kami punya ${idWord(c.cookies)} rasa soft cookies (${names.cookies}), brownies fudgy dalam ${idWord(c.brownieSizes)} ukuran, dan ${idWord(c.tiramisu)} jenis tiramisu (${names.tiramisu}). Semua cookies tebal, lembut di tengah dan dijual per buah, jadi kamu bisa campur rasa dalam satu pesanan. Tiramisu dijual satu porsi: bolu yang direndam, berlapis krim mascarpone dan didinginkan semalaman.`,
+              `Kami punya ${joinList(
+                [
+                  c.cookies ? `${idWord(c.cookies)} rasa soft cookies (${names.cookies})` : "",
+                  c.brownieSizes ? `brownies fudgy dalam ${idWord(c.brownieSizes)} ukuran` : "",
+                  c.tiramisu ? `${idWord(c.tiramisu)} jenis tiramisu (${names.tiramisu})` : "",
+                ],
+                "dan",
+              )}. Cookies-nya tebal, lembut di tengah, dan dijual per buah, jadi bebas campur rasa dalam satu pesanan. Tiramisu dijual per porsi: bolu yang direndam, dilapisi krim mascarpone, lalu didinginkan semalaman.`,
           },
           {
-            q: "Brownies tersedia dalam ukuran apa saja?",
+            q: "Brownies-nya ada ukuran apa saja?",
             a: ({ counts: c, names }: FaqFacts) =>
-              `Brownies fudgy yang sama tersedia dalam ${idWord(c.brownieSizes)} ukuran loyang: ${names.brownieSizes}.`,
+              c.brownieSizes === 0
+                ? "Brownies lagi tidak ada di menu."
+                : `Ada ${idWord(c.brownieSizes)} ukuran loyang: ${names.brownieSizes}. Resepnya sama semua.`,
           },
         ],
       },
@@ -192,34 +215,34 @@ export const faqMessages = defineMessages({
         label: "PEMESANAN & AMBIL DI TOKO",
         items: [
           {
-            q: "Di mana tokonya?",
-            a: (f: FaqFacts) => `Kamu bisa menemukan kami di ${f.address}.`,
+            q: "Tokonya di mana?",
+            a: (f: FaqFacts) => `Toko kami di ${f.address}.`,
           },
           {
-            q: "Bisa pilih diantar atau ambil di toko?",
+            q: "Bisa diantar, atau harus ambil di toko?",
             a: (f: FaqFacts) =>
               `${
                 f.delivery && f.pickup
-                  ? `Bisa. Pilih diantar (ongkir mulai ${f.deliveryFee} sesuai jarak, maksimal ${f.deliveryMaxKm} km dari toko) atau ambil di toko gratis saat checkout.`
+                  ? `Bisa dua-duanya. Pilih diantar (ongkir mulai ${f.deliveryFee} sesuai jarak, maksimal ${f.deliveryMaxKm} km dari toko) atau ambil di toko gratis saat checkout.`
                   : f.delivery
                     ? `Sementara ini pesanan hanya diantar (ongkir mulai ${f.deliveryFee} sesuai jarak, maksimal ${f.deliveryMaxKm} km dari toko). Ambil di toko belum tersedia.`
                     : "Sementara ini pesanan hanya bisa diambil di toko, gratis. Pengantaran belum tersedia."
-              } Kamu bisa checkout sebagai tamu atau masuk ke akun untuk memantau pesanan. Bayar lewat ${f.payments}.`,
+              } Kamu bisa checkout tanpa akun, atau masuk dulu biar gampang memantau pesanan. Bayarnya lewat ${f.payments}.`,
           },
           {
-            q: "Bisa bayar pakai apa?",
+            q: "Bayarnya bisa pakai apa?",
             a: (f: FaqFacts) =>
-              `Bayar online saat checkout lewat ${f.paymentsDetail}. Petunjuk pembayarannya langsung muncul setelah kamu membuat pesanan.`,
+              `Bayarnya online saat checkout, lewat ${f.paymentsDetail}. Cara bayarnya langsung muncul setelah kamu membuat pesanan.`,
           },
           {
             q: "Jam berapa tokonya buka?",
             a: (f: FaqFacts) =>
-              `${f.hours} WIB. Loyang pertama keluar oven jam 06:00, dan pesanan bisa diambil atau diantar mulai ${f.opensAt}. Pesanan ambil di toko bisa diambil selama jam buka.`,
+              `${f.hours} WIB. Loyang pertama keluar dari oven jam 06:00, lalu pesanan bisa diambil atau diantar mulai ${f.opensAt}. Yang ambil di toko bisa datang kapan saja selama jam buka.`,
           },
           {
-            q: "Bagaimana kalau mau tanya soal pesanan?",
+            q: "Kalau mau tanya soal pesanan, ke mana?",
             a: (f: FaqFacts) =>
-              `Kirim pesan lewat WhatsApp, telepon toko atau email ${f.email} dengan menyebutkan nomor pesananmu. Kami balas dalam satu jam selama toko buka.`,
+              `Chat WhatsApp, telepon toko, atau email ${f.email}. Jangan lupa sebutkan nomor pesananmu. Selama toko buka, kami balas dalam satu jam.`,
           },
         ],
       },
@@ -227,14 +250,14 @@ export const faqMessages = defineMessages({
         label: "PENYIMPANAN & ALERGEN",
         items: [
           {
-            q: "Bagaimana cara menyimpan dessert-nya?",
+            q: "Gimana cara menyimpan dessert-nya?",
             a: () =>
-              "Cookies tahan 3 hari di toples kedap udara pada suhu ruang — hangatkan 10 detik agar bagian tengahnya lembut lagi. Brownies tahan 4 hari di suhu ruang atau seminggu di kulkas. Tiramisu harus disimpan di kulkas; nikmati dalam 2 hari.",
+              "Cookies tahan 3 hari di toples kedap udara pada suhu ruang. Hangatkan 10 detik biar tengahnya lembut lagi. Brownies tahan 4 hari di suhu ruang atau seminggu di kulkas. Tiramisu harus masuk kulkas dan habiskan dalam 2 hari.",
           },
           {
-            q: "Di mana info bahan dan alergen?",
+            q: "Info bahan dan alergennya ada di mana?",
             a: (f: FaqFacts) =>
-              `Setiap halaman produk mencantumkan bahan, alergen dan cara penyimpanannya. Dapur kami juga mengolah gandum, telur, susu, kedelai dan kacang, jadi kalau kamu punya alergi berat, email ${f.email} dulu sebelum memesan.`,
+              `Bahan, alergen, dan cara simpannya ada di setiap halaman produk. Dapur kami juga mengolah gandum, telur, susu, kedelai, dan kacang. Kalau alergimu berat, email ${f.email} dulu sebelum pesan.`,
           },
         ],
       },

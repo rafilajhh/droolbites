@@ -166,7 +166,7 @@ export const adminExtraMessages = defineMessages({
       show: "Tampilkan kata sandi",
       save: "GANTI KATA SANDI",
       saving: "MENYIMPAN…",
-      saved: "Kata sandi sudah diganti. Perangkat lain otomatis keluar; di sini kamu tetap masuk.",
+      saved: "Kata sandi sudah diganti. Perangkat lain otomatis keluar, di sini kamu tetap masuk.",
       fix: "Cek kolom yang ditandai.",
       errors: {
         currentRequired: "Masukkan kata sandi saat ini.",

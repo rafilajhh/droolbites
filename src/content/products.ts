@@ -25,7 +25,7 @@ export type ProductContent = {
 
 const COOKIE_STORAGE: Text = {
   en: "Best on the day. Keeps for 3 days in an airtight jar at room temperature; warm for 10 seconds to bring back the soft middle.",
-  id: "Paling enak di hari yang sama. Tahan 3 hari di toples kedap udara pada suhu ruang; hangatkan 10 detik agar bagian tengahnya lembut lagi.",
+  id: "Paling enak dimakan hari itu juga. Tahan 3 hari di toples kedap udara pada suhu ruang. Hangatkan 10 detik biar tengahnya lembut lagi.",
 };
 /**
  * Ingredient lists run from the largest share to the smallest, as on a label. The chocolate we buy in
@@ -47,7 +47,7 @@ const NUT_KITCHEN: Text = {
 /** Cookies and brownies. */
 const BAKE_ALLERGENS: Text = {
   en: `Contains wheat (gluten), egg, milk and soy. ${NUT_KITCHEN.en}`,
-  id: `Mengandung gandum (gluten), telur, susu dan kedelai. ${NUT_KITCHEN.id}`,
+  id: `Mengandung gandum (gluten), telur, susu, dan kedelai. ${NUT_KITCHEN.id}`,
 };
 const TIRAMISU_ALLERGENS = (caffeine: Text): Text => ({
   en: `Contains wheat (gluten), egg and milk. ${caffeine.en} ${NUT_KITCHEN.en}`,
@@ -59,11 +59,11 @@ export const productContent: Record<string, ProductContent> = {
     badge: { label: { en: "Bestseller", id: "Terlaris" }, tone: "mustard" },
     short: {
       en: "Buttery dough with dark chocolate chunks.",
-      id: "Adonan butter dengan potongan cokelat hitam.",
+      id: "Adonan butter dengan potongan dark chocolate.",
     },
     long: {
       en: "Our classic: a thick, buttery dough loaded with dark chocolate chunks, baked until the edges turn golden and the middle stays soft and gooey.",
-      id: "Andalan kami: adonan butter yang tebal, penuh potongan cokelat hitam, dipanggang sampai pinggirnya keemasan dan bagian tengahnya tetap lembut dan lumer.",
+      id: "Andalan kami. Adonan butter tebal penuh potongan dark chocolate, dipanggang sampai pinggirnya keemasan tapi tengahnya tetap lembut dan lumer.",
     },
     ingredients: {
       en: `Wheat flour, butter, brown sugar, dark chocolate chunks ${DARK_CHOCOLATE.en}, cane sugar, eggs, vanilla extract, baking soda, sea salt.`,
@@ -79,7 +79,7 @@ export const productContent: Record<string, ProductContent> = {
     },
     long: {
       en: "For serious chocolate people: a dark cocoa dough folded with chocolate chunks, baked just long enough to keep the center fudgy.",
-      id: "Untuk pencinta cokelat sejati: adonan kakao pekat dengan potongan cokelat, dipanggang secukupnya agar bagian tengahnya tetap fudgy.",
+      id: "Buat yang suka cokelat banget. Adonan kakaonya pekat, isinya potongan cokelat, dan dipanggang secukupnya supaya tengahnya tetap fudgy.",
     },
     ingredients: {
       en: `Wheat flour, butter, brown sugar, dark chocolate chunks ${DARK_CHOCOLATE.en}, cane sugar, eggs, Dutch-process cocoa powder, vanilla extract, baking soda, sea salt.`,
@@ -96,7 +96,7 @@ export const productContent: Record<string, ProductContent> = {
     },
     long: {
       en: "A soft red velvet dough with a hint of cocoa, studded with white chocolate pieces that melt into the warm middle.",
-      id: "Adonan red velvet yang lembut dengan sentuhan kakao, bertabur potongan cokelat putih yang meleleh di bagian tengahnya.",
+      id: "Adonan red velvet lembut dengan sedikit rasa kakao dan potongan cokelat putih yang meleleh di tengah.",
     },
     ingredients: {
       en: `Wheat flour, butter, brown sugar, white chocolate pieces ${WHITE_CHOCOLATE.en}, cane sugar, eggs, buttermilk, cocoa powder, red food colouring, vanilla extract, baking soda, salt.`,
@@ -112,7 +112,7 @@ export const productContent: Record<string, ProductContent> = {
     },
     long: {
       en: "Golden vanilla dough with sweet white chocolate and roasted almonds for a little crunch in every bite.",
-      id: "Adonan vanila keemasan dengan cokelat putih yang manis dan almon panggang untuk sensasi renyah di setiap gigitan.",
+      id: "Adonan vanila keemasan dengan cokelat putih yang manis dan almon panggang, jadi ada renyahnya di tiap gigitan.",
     },
     ingredients: {
       en: `Wheat flour, butter, brown sugar, white chocolate pieces ${WHITE_CHOCOLATE.en}, roasted almonds, cane sugar, eggs, vanilla extract, baking soda, sea salt.`,
@@ -120,18 +120,18 @@ export const productContent: Record<string, ProductContent> = {
     },
     allergens: {
       en: "Contains wheat (gluten), egg, milk, soy and almonds (tree nuts).",
-      id: "Mengandung gandum (gluten), telur, susu, kedelai dan almon (kacang pohon).",
+      id: "Mengandung gandum (gluten), telur, susu, kedelai, dan almon (kacang pohon).",
     },
     storage: COOKIE_STORAGE,
   },
   "fudgy-brownies": {
     short: {
       en: "The same fudgy chocolate brownie in four tray sizes.",
-      id: "Brownies cokelat fudgy yang sama dalam empat ukuran loyang.",
+      id: "Brownies cokelat fudgy dalam empat ukuran loyang.",
     },
     long: {
       en: "The same crackly-top, fudgy chocolate brownie in four tray sizes. Pick the one that fits your table.",
-      id: "Brownies cokelat fudgy dengan permukaan renyah yang sama dalam empat ukuran loyang. Pilih yang pas untuk mejamu.",
+      id: "Brownies cokelat yang fudgy di dalam dan renyah di atas. Ada empat ukuran loyang, tinggal pilih yang pas.",
     },
     ingredients: {
       en: `Dark chocolate ${DARK_CHOCOLATE.en}, butter, cane sugar, eggs, wheat flour, cocoa powder, vanilla extract, salt.`,
@@ -146,11 +146,11 @@ export const productContent: Record<string, ProductContent> = {
   "classic-coffee-tiramisu": {
     short: {
       en: "Coffee, mascarpone cream and cocoa.",
-      id: "Kopi, krim mascarpone dan kakao.",
+      id: "Kopi, krim mascarpone, dan kakao.",
     },
     long: {
       en: "Coffee-soaked sponge layered with mascarpone cream, chilled overnight and finished with a thick dusting of cocoa.",
-      id: "Bolu yang direndam kopi, berlapis krim mascarpone, didinginkan semalaman lalu ditaburi kakao yang tebal.",
+      id: "Lapisan bolu yang direndam kopi dan krim mascarpone, didinginkan semalaman, lalu ditaburi kakao tebal-tebal.",
     },
     ingredients: {
       en: "Mascarpone, fresh cream, ladyfinger sponge (wheat flour, eggs, sugar), espresso, egg yolks, sugar, cocoa powder. No alcohol.",
@@ -159,7 +159,7 @@ export const productContent: Record<string, ProductContent> = {
     allergens: TIRAMISU_ALLERGENS({ en: "Espresso contains caffeine.", id: "Espresso mengandung kafein." }),
     storage: {
       en: "Keep refrigerated and enjoy within 2 days.",
-      id: "Simpan di kulkas dan nikmati dalam 2 hari.",
+      id: "Simpan di kulkas, habiskan dalam 2 hari.",
     },
   },
   "matcha-tiramisu": {
@@ -170,7 +170,7 @@ export const productContent: Record<string, ProductContent> = {
     },
     long: {
       en: "Matcha-soaked sponge layered with mascarpone cream, chilled overnight and finished with a bright layer of matcha.",
-      id: "Bolu yang direndam matcha, berlapis krim mascarpone, didinginkan semalaman lalu ditutup lapisan matcha.",
+      id: "Lapisan bolu yang direndam matcha dan krim mascarpone, didinginkan semalaman, lalu ditaburi matcha.",
     },
     ingredients: {
       en: "Mascarpone, fresh cream, ladyfinger sponge (wheat flour, eggs, sugar), milk, egg yolks, sugar, Japanese matcha powder. No alcohol.",
@@ -179,7 +179,7 @@ export const productContent: Record<string, ProductContent> = {
     allergens: TIRAMISU_ALLERGENS({ en: "Matcha contains caffeine.", id: "Matcha mengandung kafein." }),
     storage: {
       en: "Keep refrigerated and enjoy within 2 days.",
-      id: "Simpan di kulkas dan nikmati dalam 2 hari.",
+      id: "Simpan di kulkas, habiskan dalam 2 hari.",
     },
   },
 };

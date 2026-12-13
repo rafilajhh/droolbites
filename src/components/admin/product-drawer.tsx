@@ -71,6 +71,9 @@ export function ProductDrawer({
         })
       : [newRow()],
   );
+  // The sizes this form opened with: only those can be removed by it, not one added in another tab since
+  // (the page refreshes itself when an order comes in, so `product` may already list that one).
+  const [openedIds] = useState(() => product?.variants.map((v) => v.id) ?? []);
   const [preview, setPreview] = useState<string | null>(null);
   const [photoError, setPhotoError] = useState<ProductErrorKey | null>(null);
   const [confirming, setConfirming] = useState(false);
@@ -161,8 +164,9 @@ export function ProductDrawer({
           encType="multipart/form-data"
         >
           {product ? <input type="hidden" name="id" value={product.id} /> : null}
-          {/* The sizes this form opened with: only those can be removed by it, not one added in another tab. */}
-          {product?.variants.map((v) => <input key={v.id} type="hidden" name="openedVariantId" value={v.id} />)}
+          {openedIds.map((id) => (
+            <input key={id} type="hidden" name="openedVariantId" value={id} />
+          ))}
 
           <div className="flex w-full items-center justify-between gap-4 px-5 py-6 shadow-[inset_0_-1px_0_var(--border-subtle)] sm:px-7">
             <div className="flex min-w-0 flex-col gap-0.5">

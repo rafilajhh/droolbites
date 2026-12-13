@@ -55,7 +55,7 @@ export default async function FaqPage() {
   if (has("qris")) methods.push(t.payments.qris);
   if (has("ewallet")) methods.push(t.payments.ewallet);
   const list = (items: string[], word: string) =>
-    items.length > 1 ? `${items.slice(0, -1).join(", ")} ${word} ${items.at(-1)}` : (items[0] ?? "");
+    items.length > 1 ? `${items.slice(0, -1).join(", ")}${locale === "id" && items.length > 2 ? "," : ""} ${word} ${items.at(-1)}` : (items[0] ?? "");
   const payments = list(methods, t.payments.or);
 
   // Same groups and order as the checkout payment step.

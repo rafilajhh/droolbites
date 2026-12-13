@@ -114,10 +114,10 @@ export const menuMessages = defineMessages({
   },
   id: {
     metaTitle: "Menu kami",
-    metaDescription: "Soft cookies, brownies fudgy dan tiramisu, dipanggang segar setiap pagi di Surabaya.",
+    metaDescription: "Soft cookies, brownies fudgy, dan tiramisu yang dibuat fresh tiap pagi di Surabaya.",
     eyebrow: "MENU KAMI",
     title: "Pilih dessert-mu.",
-    sub: "Campur apa saja dalam satu pesanan.",
+    sub: "Bebas campur dalam satu pesanan.",
     search: {
       placeholder: "Cari di menu",
       open: "Cari di menu",
@@ -137,7 +137,7 @@ export const menuMessages = defineMessages({
     unit: { piece: "per buah", portion: "per porsi", tray: "per loyang" },
     empty: {
       title: (q: string) => `Tidak ada dessert yang cocok dengan “${q}”.`,
-      body: "Coba rasa lain, atau lihat seluruh menu.",
+      body: "Coba cari rasa lain, atau lihat semua menu.",
       reset: "LIHAT SEMUA DESSERT",
       inCategory: (category: string, q: string) => `Tidak ada yang cocok dengan “${q}” di ${category}.`,
       elsewhere: (n: number) => `Ada ${n} dessert yang cocok di kategori lain.`,
@@ -152,7 +152,7 @@ export const menuMessages = defineMessages({
         `${word(ID_WORDS, n)} ukuran loyang, dari ${from} sampai ${to}.`,
       sizeRange: (n: number, from: string, to: string) => `${word(ID_WORDS, n)} ukuran, dari ${from} sampai ${to}.`,
       error: "Gagal menambahkan ke keranjang. Coba lagi, ya.",
-      errorShort: "Gagal ditambahkan — coba lagi, ya",
+      errorShort: "Gagal ditambahkan, coba lagi ya",
     },
     sizeModal: {
       titleTray: "Pilih ukuran loyang",
@@ -171,9 +171,9 @@ export const menuMessages = defineMessages({
       soldOut: "Habis",
       soldOutLabel: (name: string) => `${name} lagi habis`,
       soldOutNow: "Yah, barusan habis.",
-      allInCart: (n: number) => (n === 1 ? "Yang terakhir sudah ada di keranjangmu." : `Semua sisa ${n} sudah ada di keranjangmu.`),
+      allInCart: (n: number) => (n === 1 ? "Yang terakhir sudah ada di keranjangmu." : `Stoknya sisa ${n}, semuanya sudah di keranjangmu.`),
       allInCartShort: (n: number) => (n === 1 ? "Yang terakhir sudah di keranjang" : `Sisa ${n} sudah di keranjang semua`),
-      atMax: (n: number) => `Keranjangmu sudah berisi ${n}, jumlah maksimal per pesanan.`,
+      atMax: (n: number) => `Di keranjangmu sudah ada ${n}. Itu maksimal per pesanan.`,
       atMaxShort: (n: number) => `Sudah ${n}, maksimal`,
     },
   },

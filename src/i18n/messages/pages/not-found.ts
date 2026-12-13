@@ -19,11 +19,11 @@ export const notFoundMessages = defineMessages({
   id: {
     metaTitle: "Halaman tidak ditemukan",
     metaDescription: "Halaman yang kamu cari tidak ditemukan.",
-    title: "Ada yang memakan halaman ini.",
-    sub: "Halaman yang kamu cari tidak ditemukan. Kembali ke menu saja — cookies-nya masih ada di sini.",
+    title: "Halaman ini sudah ada yang makan.",
+    sub: "Halaman yang kamu cari tidak ketemu. Balik ke menu saja, cookies-nya masih ada.",
     menu: "LIHAT MENU",
     home: "KEMBALI KE BERANDA",
-    tryTitle: "Coba salah satu ini saja",
+    tryTitle: "Atau coba yang ini",
     picks: {
       "chocolate-chunk": "Lembut di tengah, dipanggang tiap hari",
       "fudgy-brownies": "Brownies fudgy, empat ukuran loyang",

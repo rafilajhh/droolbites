@@ -246,7 +246,7 @@ export const emailMessages = defineMessages({
       changed: {
         subject: (n: string) => `Detail pembayaran baru untuk pesanan ${n}`,
         title: "Detail pembayaran barumu",
-        intro: (name: string, method: string) => `Hai ${name}, kamu baru ganti ke ${method}. Pakai detail ini, ya; detail yang lama sudah tidak berlaku.`,
+        intro: (name: string, method: string) => `Hai ${name}, kamu baru ganti ke ${method}. Pakai detail yang ini, ya. Yang lama sudah tidak berlaku.`,
       },
     },
     paid: {
@@ -261,9 +261,9 @@ export const emailMessages = defineMessages({
       baking: {
         subject: (n: string) => `Pesanan ${n} dikonfirmasi dan sedang dipanggang`,
         title: "Pesananmu sedang dipanggang!",
-        preheader: "Toko sudah menerima pesananmu dan sedang dipanggang.",
-        introDelivery: (name: string) => `Hai ${name}, toko sudah menerima pesananmu dan sedang dipanggang. Kami kabari lewat email saat pesanan diantar.`,
-        introPickup: (name: string) => `Hai ${name}, toko sudah menerima pesananmu dan sedang dipanggang. Kami kabari lewat email saat pesanan siap diambil.`,
+        preheader: "Pesananmu sudah diterima dan sedang dipanggang.",
+        introDelivery: (name: string) => `Hai ${name}, pesananmu sudah diterima dan sedang dipanggang. Kalau sudah diantar, kami kabari lagi.`,
+        introPickup: (name: string) => `Hai ${name}, pesananmu sudah diterima dan sedang dipanggang. Kalau sudah siap diambil, kami kabari lagi.`,
       },
       ready_for_pickup: {
         subject: (n: string) => `Pesanan ${n} siap diambil`,
@@ -275,7 +275,7 @@ export const emailMessages = defineMessages({
         subject: (n: string) => `Pesanan ${n} sedang diantar`,
         title: "Pesananmu sedang diantar!",
         preheader: "Kurir kami sudah berangkat membawa pesananmu.",
-        intro: (name: string) => `Hai ${name}, kurir kami sudah berangkat membawa pesananmu. Siapkan HP-mu, ya; kurir akan telepon atau WhatsApp saat sampai.`,
+        intro: (name: string) => `Hai ${name}, kurir kami sudah berangkat membawa pesananmu. Pastikan HP-mu aktif, ya. Kurir akan telepon atau WhatsApp kalau sudah sampai.`,
       },
       completed: {
         subject: (n: string) => `Pesanan ${n} selesai`,
@@ -309,14 +309,14 @@ export const emailMessages = defineMessages({
       preheader: (amount: string) => `${amount} sudah kami kembalikan.`,
       amount: "Dikembalikan",
       on: "Dikirim",
-      timing: "Tergantung bank atau e-wallet-mu, dananya bisa baru masuk dalam beberapa hari kerja.",
+      timing: "Cepat lambatnya dana masuk tergantung bank atau e-wallet-mu, bisa sampai beberapa hari kerja.",
     },
     orderLink: {
       subject: (n: string) => `Link ke pesanan ${n}`,
       preheader: "Buka pesananmu untuk melihat statusnya.",
       title: "Ini link pesananmu",
       intro: (name: string) => `Hai ${name}, ini link ke pesananmu yang kamu minta di situs kami. Buka untuk melihat status dan detailnya.`,
-      ignore: "Tidak merasa memintanya? Abaikan saja email ini; link-nya hanya dikirim ke inbox ini.",
+      ignore: "Tidak merasa memintanya? Abaikan saja email ini. Link-nya hanya dikirim ke inbox ini.",
       reason: "Kamu menerima email ini karena ada yang mencari pesanan ini di droolbites.biz.id dengan alamat ini.",
     },
     storeNew: {
@@ -338,7 +338,7 @@ export const emailMessages = defineMessages({
     },
     accountWelcome: {
       subject: "Selamat datang di Droolbites",
-      preheader: "Akunmu sudah siap: checkout lebih cepat dan semua pesanan di satu tempat.",
+      preheader: "Akunmu sudah siap. Checkout jadi lebih cepat dan semua pesanan tercatat di satu tempat.",
       eyebrow: "Akunmu",
       title: "Selamat datang di Droolbites!",
       intro: (name: string | null) =>
@@ -358,12 +358,12 @@ export const emailMessages = defineMessages({
     },
     reset: {
       subject: "Atur ulang kata sandi Droolbites",
-      preheader: "Buat kata sandi baru. Tautannya berlaku 1 jam.",
+      preheader: "Buat kata sandi baru. Link-nya berlaku 1 jam.",
       eyebrow: "Akunmu",
       title: "Buat kata sandi baru",
       intro: (name: string) => `Hai ${name}, ada permintaan untuk mengatur ulang kata sandi akun Droolbites-mu.`,
       button: "BUAT KATA SANDI BARU",
-      expiry: "Tautan ini hanya bisa dipakai sekali dan berlaku 1 jam. Tidak merasa memintanya? Abaikan saja email ini; kata sandimu tidak berubah.",
+      expiry: "Link ini hanya bisa dipakai sekali dan berlaku 1 jam. Tidak merasa memintanya? Abaikan saja email ini, kata sandimu tidak berubah.",
       reason: "Kamu menerima email ini karena ada permintaan atur ulang kata sandi untuk alamat ini di droolbites.biz.id.",
     },
     claim: {
@@ -372,9 +372,9 @@ export const emailMessages = defineMessages({
       eyebrow: "Akunmu",
       title: (n: number) => `Tambahkan ${n} pesanan lamamu ke akunmu`,
       intro: (n: number) =>
-        `Hai, baru saja ada akun Droolbites yang dibuat dengan email ini, dan kami menemukan ${n} pesanan yang dibuat dengan email ini sebelumnya. Verifikasi emailmu untuk menambahkannya ke akunmu.`,
+        `Hai, baru saja ada akun Droolbites yang dibuat dengan email ini. Ternyata ada ${n} pesanan lama yang memakai email yang sama. Verifikasi emailmu untuk memasukkannya ke akunmu.`,
       button: "VERIFIKASI DAN TAMBAHKAN PESANAN",
-      expiry: "Tautan ini berlaku 7 hari; kamu akan diminta masuk ke akun ini lalu mengonfirmasi. Tidak merasa membuat akun ini? Abaikan saja email ini; tidak ada yang berubah.",
+      expiry: "Link ini berlaku 7 hari. Kamu akan diminta masuk ke akun ini, lalu mengonfirmasi. Tidak merasa membuat akun ini? Abaikan saja email ini, tidak ada yang berubah.",
       reason: "Kamu menerima email ini karena ada akun yang dibuat dengan alamat ini di droolbites.biz.id.",
     },
   },

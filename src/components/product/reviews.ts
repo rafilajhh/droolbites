@@ -76,7 +76,7 @@ export const productReviews: Record<string, ProductReview[]> = {
       stars: 4,
       quote: {
         en: "Softer than I expected, in a good way. I add one to every order now.",
-        id: "Lebih lembut dari yang kukira, dan itu bagus. Sekarang tiap pesan pasti tambah satu.",
+        id: "Ternyata lebih lembut dari yang kukira. Sekarang tiap pesan pasti tambah satu.",
       },
     },
   ],

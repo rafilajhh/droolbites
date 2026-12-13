@@ -77,7 +77,7 @@ export default async function HomePage() {
   );
   const payKinds = kinds.map((kind) => t.usp.pay[kind]);
   const payLabel =
-    payKinds.length > 1 ? `${t.usp.pay.lead} ${payKinds.slice(0, -1).join(", ")} ${t.usp.pay.or} ${payKinds.at(-1)}` : payKinds.length ? `${t.usp.pay.lead} ${payKinds[0]}` : null;
+    payKinds.length > 1 ? `${t.usp.pay.lead} ${payKinds.slice(0, -1).join(", ")}${locale === "id" && payKinds.length > 2 ? "," : ""} ${t.usp.pay.or} ${payKinds.at(-1)}` : payKinds.length ? `${t.usp.pay.lead} ${payKinds[0]}` : null;
 
   const usps = [
     ...(settings.deliveryEnabled ? [{ icon: Truck, label: t.usp.delivery(settings.city) }] : []),

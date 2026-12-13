@@ -106,10 +106,10 @@ export const homeMessages = defineMessages({
   },
   id: {
     hero: {
-      chip: "Dipanggang segar tiap hari",
+      chip: "Fresh dari oven tiap hari",
       sticker: (name: string) => `Baru: ${name}!`,
       title: "Sekali gigit, bikin ketagihan.",
-      sub: "Cookies tebal yang lembut di tengah, brownies fudgy dan tiramisu yang creamy — dibuat dalam batch kecil untuk diantar atau diambil.",
+      sub: "Cookies tebal yang lembut di tengah, brownies fudgy, dan tiramisu creamy. Dibuat dalam jumlah kecil tiap hari, bisa diantar atau diambil di toko.",
       order: "PESAN SEKARANG",
       visit: "KUNJUNGI TOKO",
       proof: (n: number, price: string) => `${n} dessert · cookies mulai ${price}`,
@@ -123,44 +123,44 @@ export const homeMessages = defineMessages({
     },
     cookies: {
       eyebrow: "SOFT COOKIES",
-      title: "Mulai dari cookie.",
-      sub: (n: number) => `${ID_WORDS[n] ?? n} rasa, semuanya tebal, keemasan di pinggir dan lumer di tengah.`,
+      title: "Mulai dari cookies dulu.",
+      sub: (n: number) => `${ID_WORDS[n] ?? n} rasa, semuanya tebal, pinggirnya keemasan, tengahnya lumer.`,
       link: "Lihat semua cookies",
     },
     brownies: {
       eyebrow: "FUDGY BROWNIES",
-      title: "Brownies buat berbagi. Atau tidak.",
+      title: "Brownies buat dibagi. Atau dihabiskan sendiri.",
       sizes: "Ukuran loyang dan harga",
     },
     tiramisu: {
       eyebrow: "TIRAMISU",
-      title: "Siapkan sendokmu.",
-      sub: "Kopi atau matcha, berlapis krim mascarpone dan didinginkan semalaman.",
+      title: "Ambil sendok dulu.",
+      sub: "Ada rasa kopi dan matcha, berlapis krim mascarpone, didinginkan semalaman.",
       link: "Lihat semua tiramisu",
     },
     story: {
       title: "Satu oven di Sememi, sejak 2024.",
       link: "Kenalan lebih dekat",
-      alt: "Tumpukan lima cookies Droolbites aneka rasa: chocolate chunk, double chocolate, red velvet dan white chocolate almond",
+      alt: "Tumpukan lima cookies Droolbites aneka rasa: chocolate chunk, double chocolate, red velvet, dan white chocolate almond",
     },
     occasions: {
-      eyebrow: "UNTUK SETIAP MOMEN",
-      title: "Satu kotak untuk setiap acara.",
+      eyebrow: "HADIAH & ACARA",
+      title: "Satu kotak, cocok buat acara apa saja.",
       gifting: {
         title: "Hadiah",
-        body: "Campur cookies, brownies dan tiramisu dalam satu kotak — cara manis untuk bilang terima kasih.",
+        body: "Campur cookies, brownies, dan tiramisu dalam satu kotak. Pas buat bilang terima kasih.",
         link: "Pesan hadiah",
-        alt: "Tangan mengemas cookies, brownies dan tiramisu ke kotak hadiah",
+        alt: "Tangan mengemas cookies, brownies, dan tiramisu ke kotak hadiah",
       },
       gatherings: {
         title: "Kumpul-kumpul",
-        body: "Loyang brownies dan sepiring cookies untuk ulang tahun, arisan dan rehat kantor.",
-        link: "Pesan untuk rombongan",
-        alt: "Meja pesta dengan loyang brownies, cookies dan tiramisu",
+        body: "Seloyang brownies dan sepiring cookies buat ulang tahun, arisan, atau camilan kantor.",
+        link: "Pesan buat ramai-ramai",
+        alt: "Meja pesta dengan loyang brownies, cookies, dan tiramisu",
       },
       kitchen: {
-        title: "Segar dari dapur kami",
-        body: "Setiap batch disendok, dipanggang dan dikemas dengan tangan di dapur kami di Surabaya setiap pagi.",
+        title: "Langsung dari dapur kami",
+        body: "Tiap pagi adonannya kami sendok, panggang, dan kemas sendiri di dapur kami di Surabaya.",
         link: "Baca cerita kami",
         alt: "Dua baker menyendok adonan cookies di dapur Droolbites",
       },
@@ -174,7 +174,7 @@ export const homeMessages = defineMessages({
       items: [
         {
           quote:
-            "Keponakan saya minta cookies Red Velvet buat ganti kue ultah. Saya pesan tiga puluh, datangnya masih hangat, sekarang saya jadi om kesayangan.",
+            "Keponakan saya minta cookies Red Velvet buat ganti kue ultah. Saya pesan tiga puluh, datang masih hangat. Sekarang saya jadi om favoritnya.",
           name: "Om Hendra",
           area: "Sambikerep",
         },
@@ -194,9 +194,9 @@ export const homeMessages = defineMessages({
       eyebrow: "KUNJUNGI KAMI",
       title: "Mampir ke toko kami di Surabaya.",
       alt: "Toko Droolbites di Jl. Palem Sememi",
-      directions: "PETUNJUK ARAH",
+      directions: "LIHAT RUTE",
     },
-    heroAlt: "Cookies, brownies dan tiramisu di atas meja hijau",
+    heroAlt: "Cookies, brownies, dan tiramisu di atas meja hijau",
     browniesAlt: "Tumpukan tiga potong brownies fudgy",
   },
 });

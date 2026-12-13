@@ -88,15 +88,15 @@ export const careersMessages = defineMessages({
   id: {
     metaTitle: "Gabung tim kami",
     metaDescription:
-      "Memanggang, mengemas atau melayani bersama Droolbites di Surabaya. Kirim email ke tim kami dan ceritakan tentang dirimu.",
+      "Kerja di dapur, packing, atau jaga toko Droolbites di Surabaya. Email kami dan ceritakan tentang dirimu.",
     eyebrow: "KARIER",
     title: "Gabung tim kami.",
-    body: "Toko kami menghadirkan soft cookies, brownies dan tiramisu di Surabaya. Kalau kamu ingin memanggang, mengemas atau melayani bersama kami, kami senang mendengar kabar darimu.",
+    body: "Kami toko dessert di Surabaya, jualannya soft cookies, brownies, dan tiramisu. Mau ikut memanggang, packing, atau jaga toko? Kabari kami.",
     imageAlt: "Dua baker Droolbites menyendok adonan cookies di dapur",
     cta: "EMAIL TIM KAMI",
     mailSubject: "Kerja di Droolbites",
     rolesTitle: "Posisi yang biasa kami cari",
-    rolesSub: "Tiga jenis shift yang bikin toko tetap jalan, dari loyang pertama jam enam pagi sampai toko tutup jam sembilan malam.",
+    rolesSub: "Tiga jenis shift yang bikin toko tetap jalan, dari loyang pertama jam enam pagi sampai tutup jam sembilan malam.",
     shiftLabel: "Shift",
     fitLabel: "Cocok kalau",
     roles: [
@@ -104,53 +104,53 @@ export const careersMessages = defineMessages({
         title: "Baker pagi",
         type: "Penuh waktu",
         shift: "06:00–14:00",
-        body: "Mengaduk dan menyendok adonan cookies hari itu, memanggang brownies dan menyusun tiramisu sebelum toko buka jam tujuh.",
-        fit: "Kamu biasa bangun pagi. Pengalaman dapur membantu, resepnya kami ajari.",
+        body: "Mengaduk dan menyendok adonan cookies hari itu, memanggang brownies, dan menyusun tiramisu sebelum toko buka jam tujuh.",
+        fit: "Kamu biasa bangun pagi. Pernah kerja di dapur jadi nilai plus, resepnya tetap kami ajari.",
       },
       {
-        title: "Kru counter",
+        title: "Kru kasir",
         type: "Paruh waktu",
         shift: "07:00–14:00 atau 14:00–21:00",
-        body: "Menyambut pembeli yang datang, menyerahkan pesanan ambil di toko, dan membantu memilih antara Red Velvet dan Double Chocolate.",
-        fit: "Kamu senang ngobrol dengan orang dan tetap tenang saat ramai malam.",
+        body: "Menyambut pembeli, menyerahkan pesanan yang diambil di toko, dan membantu yang bingung pilih Red Velvet atau Double Chocolate.",
+        fit: "Kamu suka ngobrol dengan orang dan tetap tenang waktu malam lagi ramai.",
       },
       {
         title: "Kru packing & antar",
         type: "Paruh waktu",
         shift: "07:00–14:00 atau 14:00–21:00",
-        body: "Mengemas dan memberi label tiap pesanan online, mencocokkannya dengan nomor pesanan, lalu mengantarnya keliling Surabaya.",
+        body: "Mengemas dan melabeli pesanan online, mencocokkan nomor pesanannya, lalu mengantar keliling Surabaya.",
         fit: "Kamu punya motor sendiri dan SIM C yang masih berlaku.",
       },
     ],
     rolesSticker: "Mahasiswa boleh",
     rolesNote:
-      "Ini posisi yang biasa kami cari, bukan daftar lowongan yang sedang buka. Tetap kirim email saja: setiap pesan kami simpan untuk rekrutmen berikutnya.",
+      "Ini posisi yang biasa kami cari, jadi belum tentu sedang buka. Tetap kirim email saja, semuanya kami simpan untuk rekrutmen berikutnya.",
     perksTitle: "Kenapa kerja bareng kami",
-    perksSub: "Dapur kami kecil, jadi fasilitasnya yang benar-benar terasa.",
+    perksSub: "Dapur kami kecil, jadi fasilitasnya yang benar-benar kepakai.",
     perks: [
       {
         title: "Satu cookie tiap shift",
-        body: "Ambil satu dari rak pendingin saat kamu mulai kerja. Tiap shift, rasa apa saja.",
+        body: "Ambil satu dari rak pendingin sebelum mulai kerja. Rasanya bebas.",
       },
-      { title: "Diskon 30% semua menu", body: "Untukmu dan keluarga." },
+      { title: "Diskon 30% semua menu", body: "Buat kamu dan keluarga." },
       {
         title: "Shift yang fleksibel",
-        body: "Pilih blok pagi, siang atau malam. Bisa tukar dengan teman satu tim kalau jadwal kuliah berubah.",
+        body: "Pilih shift pagi, siang, atau malam. Kalau jadwal kuliah berubah, bisa tukar dengan teman satu tim.",
       },
       {
         title: "Belajar baking dari nol",
-        body: "Tidak perlu sekolah pastry. Adonan, waktu panggang dan lapisan tiramisu kamu pelajari langsung di dapur.",
+        body: "Tidak perlu sekolah pastry. Bikin adonan, waktu panggang, sampai menyusun tiramisu kamu pelajari langsung di dapur.",
       },
     ],
     teamTitle: "Teman satu dapurmu nanti",
     teamBody:
-      "Kami tim berisi dua belas orang, kebanyakan tinggal di sekitar Benowo dan Sememi. Ada yang menyelipkan shift di sela kuliah, ada yang sudah bertahun-tahun baking, dan semuanya mulai dari adonan chocolate chunk yang sama.",
+      "Kami berdua belas, kebanyakan tinggal di sekitar Benowo dan Sememi. Ada yang kerja sambil kuliah, ada yang sudah bertahun-tahun baking. Semuanya mulai dari adonan chocolate chunk yang sama.",
     quote:
-      "Aku mulai dari shift counter akhir pekan waktu masih kuliah. Setahun kemudian, aku yang buka oven jam enam pagi, dan tetap ambil jatah cookie tiap pagi.",
+      "Aku mulai dari jaga kasir tiap akhir pekan waktu masih kuliah. Setahun kemudian aku yang buka oven jam enam pagi, dan jatah cookies-ku tetap kuambil tiap pagi.",
     quoteName: "Putri",
     quoteRole: "Baker pagi",
-    ctaTitle: "Kedengarannya cocok buatmu?",
-    ctaBody: "Tanpa formulir dan tanpa surat lamaran panjang. Cukup satu email, semuanya kami baca dan balas dalam seminggu.",
+    ctaTitle: "Kira-kira cocok buatmu?",
+    ctaBody: "Tidak perlu formulir atau surat lamaran panjang. Kirim satu email saja, semuanya kami baca dan balas dalam seminggu.",
     howTitle: "Cara melamar",
     steps: [
       {
@@ -159,12 +159,12 @@ export const careersMessages = defineMessages({
       },
       {
         title: "Ceritakan dirimu",
-        body: () => "Sebutkan jenis pekerjaan yang kamu minati dan cara kami menghubungimu.",
+        body: () => "Sebutkan bagian yang kamu minati dan cara menghubungimu.",
       },
       {
         title: "Lampirkan pelengkapnya",
         body: () =>
-          "Tambahkan perkenalan singkat, plus CV, pengalaman atau ketersediaan waktumu jika ada.",
+          "Tambahkan perkenalan singkat, plus CV, pengalaman, atau jam kerja yang kamu bisa kalau ada.",
       },
     ],
   },

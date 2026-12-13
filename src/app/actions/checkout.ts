@@ -297,7 +297,10 @@ export async function placeOrder(prev: PlaceOrderState, formData: FormData): Pro
   // the cookie too: the shopper is told once, and can then order what they see.
   if (cart.lines.length < entries.length) {
     const onSale = new Set(cart.lines.map((l) => l.variantId));
-    await writeCartEntries(entries.filter((e) => onSale.has(e.v)));
+    const kept = entries.filter((e) => onSale.has(e.v));
+    // Nothing left: the page would leave for the menu before saying why, so it stays and says it.
+    if (kept.length === 0) return { error: "cartChanged", attempt };
+    await writeCartEntries(kept);
     revalidatePath("/", "layout");
     return { error: "cartChanged", attempt };
   }

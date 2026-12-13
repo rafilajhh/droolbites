@@ -68,16 +68,16 @@ export const storyMessages = defineMessages({
   id: {
     metaTitle: "Cerita kami",
     metaDescription:
-      "Cerita Olivia, dari satu oven di dapur rumah di Sememi sampai punya counter dessert di Jl. Palem Sememi, Surabaya.",
+      "Cerita Olivia, dari satu oven di dapur rumah di Sememi sampai punya toko dessert di Jl. Palem Sememi, Surabaya.",
     eyebrow: "CERITA KAMI",
     title: "Toko dessert kecil buat kamu yang doyan manis.",
-    body: "Droolbites adalah toko dessert di Surabaya dengan menu soft cookies, brownies fudgy dan tiramisu yang creamy. Semua favorit yang sudah akrab ini kami kumpulkan di satu tempat, jadi selalu ada pilihan buat ngemil sebentar, pencuci mulut habis makan malam, atau suguhan untuk ramai-ramai.",
+    body: "Droolbites itu toko dessert di Surabaya. Menunya soft cookies, brownies fudgy, dan tiramisu creamy. Semuanya ada di satu tempat, jadi tinggal pilih: buat ngemil sebentar, pencuci mulut habis makan malam, atau suguhan waktu rumah lagi ramai.",
 
     intro:
       "Awalnya cuma satu oven, Olivia, dan seloyang cookies chocolate chunk yang dipanggang di rumah untuk kantin sekolah. Dua tahun kemudian pesanan datang dari seluruh Surabaya, dan loyang pertama tetap keluar oven jam 06:00.",
 
     timelineTitle: "Dari dapur rumah sampai ke mejamu.",
-    timelineSub: "Satu jalan yang sama, dan adonan cookies yang nggak ada habisnya.",
+    timelineSub: "Jalannya masih sama, adonan cookies-nya nggak ada habisnya.",
     timeline: [
       {
         year: "2024",
@@ -92,20 +92,20 @@ export const storyMessages = defineMessages({
       {
         year: "2025",
         title: "Ketemu kamu di sosmed",
-        body: "Kami mulai berbagi tiap adonan di Instagram, Threads dan lainnya, dan dari situlah banyak pelanggan baru kenal kami.",
+        body: "Kami mulai pamer adonan di Instagram, Threads, dan lainnya. Dari situ banyak pelanggan baru yang kenal kami.",
       },
       {
         year: "Sekarang",
         title: "Tim makin ramai, resep tetap sama",
-        body: "Sekarang kamu bisa pesan langsung di website ini. Olivia masih mencicipi tiap adonan, dan masih membalas sendiri pesan-pesan kamu.",
+        body: "Sekarang kamu bisa pesan langsung di website ini. Olivia masih mencicipi tiap adonan dan masih membalas sendiri pesan dari kamu.",
       },
     ],
 
     foundersTitle: "Kenalan sama Olivia.",
     foundersBody:
-      "Bertahun-tahun Olivia mengutak-atik satu resep chocolate chunk sampai bagian tengahnya tetap lembut seharian, lalu menjadikannya toko: urusan pesanan, counter, dan resep brownies yang sampai sekarang nggak dibagi ke siapa pun.",
+      "Bertahun-tahun Olivia mengutak-atik satu resep chocolate chunk sampai tengahnya tetap lembut seharian. Dari situ jadilah toko ini. Urusan pesanan dan kasir dia yang pegang, dan resep brownies-nya sampai sekarang nggak dibagi ke siapa pun.",
     quote:
-      "Dari awal aku nggak pernah pengin menu yang panjang. Aku cuma pengin bikin cookie yang kepikiran terus di jalan pulang, dan brownies yang bikin kamu pesan satu loyang lagi.",
+      "Dari awal aku nggak pengin menu yang panjang. Aku cuma pengin bikin cookies yang kepikiran terus di jalan pulang, dan brownies yang bikin kamu pesan seloyang lagi.",
     quoteName: "Olivia",
     quoteRole: "Pendiri Droolbites",
 
@@ -115,12 +115,12 @@ export const storyMessages = defineMessages({
       { value: "12", label: "baker dan kru toko" },
       { value: String(desserts), label: "dessert di menu" },
       { value: "~400", label: "cookies sehari, kurang lebih" },
-      { value: "100%", label: "dibuat segar, tanpa stok beku" },
+      { value: "100%", label: "dibuat fresh, tanpa stok beku" },
     ],
 
-    visitTitle: "Temukan kami di counter.",
+    visitTitle: "Mampir ke toko, yuk.",
     visitBody:
-      "Mampir ambil sekotak di counter sambil sapa siapa pun yang lagi jaga, atau pesan online dan kami antar ke mana pun di Surabaya.",
+      "Ambil sekotak sambil sapa siapa pun yang lagi jaga, atau pesan online dan kami antar ke mana pun di Surabaya.",
     findStore: "LIHAT LOKASI TOKO",
     viewMenu: "LIHAT MENU",
   },

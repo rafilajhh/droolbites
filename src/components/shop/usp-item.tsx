@@ -7,9 +7,9 @@ import type { LucideIcon } from "lucide-react";
  */
 export function UspItem({ icon: Icon, label, hidden }: { icon: LucideIcon; label: string; hidden?: boolean }) {
   return (
-    <li className="flex shrink-0 items-center gap-2.5" aria-hidden={hidden || undefined}>
+    <li className="flex shrink-0 items-center gap-2.5 motion-reduce:shrink" aria-hidden={hidden || undefined}>
       <Icon className="size-5 shrink-0 text-foreground" aria-hidden />
-      <span className="font-mono text-sm leading-[18px] font-semibold tracking-[-0.25px] whitespace-nowrap text-foreground italic sm:text-base sm:leading-[21px]">
+      <span className="font-mono text-sm leading-[18px] font-semibold tracking-[-0.25px] whitespace-nowrap text-foreground italic motion-reduce:whitespace-normal sm:text-base sm:leading-[21px]">
         {label}
       </span>
     </li>

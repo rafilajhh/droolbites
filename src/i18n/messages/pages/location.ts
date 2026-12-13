@@ -37,14 +37,8 @@ export const locationMessages = defineMessages({
       },
       {
         title: "Coming from nearby",
-        body: "Rough driving times on a normal afternoon. Add ten minutes when it rains.",
+        body: "Open the map for the quickest route from where you are. Add ten minutes when it rains.",
       },
-    ],
-    /** Shown under "Coming from nearby" (illustrative). */
-    nearbyTimes: [
-      { place: "Citraland", time: "15 min" },
-      { place: "Pakuwon Mall", time: "20 min" },
-      { place: "Tunjungan Plaza", time: "40 min" },
     ],
 
     reviewsTitle: "What the regulars pick up.",
@@ -84,10 +78,10 @@ export const locationMessages = defineMessages({
   id: {
     metaTitle: "Lokasi",
     metaDescription:
-      "Kunjungi toko Droolbites di Surabaya untuk soft cookies, brownies fudgy dan tiramisu, atau pilih ambil di toko saat checkout.",
+      "Kunjungi toko Droolbites di Surabaya untuk soft cookies, brownies fudgy, dan tiramisu, atau pilih ambil di toko saat checkout.",
     eyebrow: "LOKASI KAMI",
-    title: (city: string) => `Kunjungi kami di ${city}.`,
-    imageAlt: "Tampak depan toko Droolbites yang hijau dengan etalase cookies, brownies dan tiramisu",
+    title: (city: string) => `Toko kami ada di ${city}.`,
+    imageAlt: "Tampak depan toko Droolbites yang hijau dengan etalase cookies, brownies, dan tiramisu",
     openMap: "BUKA PETA",
     openMapLabel: "Buka petunjuk arah di Google Maps (tab baru)",
     openNow: "Sedang buka",
@@ -97,7 +91,7 @@ export const locationMessages = defineMessages({
 
     visitTitle: "Gampang dicari, gampang parkir.",
     visitSub:
-      "Kami ada di Surabaya barat, beberapa menit dari Jl. Raya Sememi. Cari saja toko yang hijau dan wangi brown butter.",
+      "Kami ada di Surabaya barat, beberapa menit dari Jl. Raya Sememi. Cari saja toko hijau yang wangi brown butter.",
     hoursTitle: "Jam buka",
     hoursNote:
       "Hari libur nasional tetap buka seperti biasa, kecuali ada info lain di Instagram.",
@@ -109,21 +103,16 @@ export const locationMessages = defineMessages({
       },
       {
         title: "Naik Gojek atau Grab",
-        body: "Cari nama kami di aplikasi, pin-nya pas di depan pintu. Driver bisa tunggu di kasir selama pesanan dikemas.",
+        body: "Cari nama kami di aplikasi, titiknya pas di depan pintu. Driver bisa tunggu di kasir selama pesanan dikemas.",
       },
       {
         title: "Dari sekitar sini",
-        body: "Perkiraan waktu berkendara di sore hari biasa. Tambah sepuluh menit kalau hujan.",
+        body: "Buka petanya untuk rute tercepat dari tempatmu. Tambah sepuluh menit kalau hujan.",
       },
-    ],
-    nearbyTimes: [
-      { place: "Citraland", time: "15 menit" },
-      { place: "Pakuwon Mall", time: "20 menit" },
-      { place: "Tunjungan Plaza", time: "40 menit" },
     ],
 
     reviewsTitle: "Andalan para langganan.",
-    reviewsSub: "Sedikit cerita dari mereka yang hampir tiap minggu mampir ke kasir kami.",
+    reviewsSub: "Cerita dari mereka yang hampir tiap minggu mampir.",
     rating: "4,8 di Google Maps · 300+ ulasan",
     ratingShort: "4,8 · 300+ ulasan Google",
     reviews: [
@@ -149,7 +138,7 @@ export const locationMessages = defineMessages({
 
     ctaTitle: "Pesan dulu, ambil masih hangat.",
     ctaBody: (fee: string | null, maxKm: number) =>
-      `Pilih ambil di toko saat checkout, pesananmu sudah dikemas dan siap begitu kamu datang. Ambil di toko gratis${fee === null ? "" : `; ongkir antar mulai ${fee}, sampai ${maxKm} km dari toko`}.`,
+      `Pilih ambil di toko saat checkout, nanti pesananmu sudah dikemas waktu kamu datang. Ambil di toko gratis${fee === null ? "" : `. Kalau mau diantar, ongkirnya mulai ${fee}, sampai ${maxKm} km dari toko`}.`,
     pickupCutoff: (time: string) => `Pesanan ambil di toko ditutup pukul ${time}, 30 menit sebelum toko tutup.`,
     ctaOrder: "PESAN UNTUK DIAMBIL",
     ctaCall: "TELEPON TOKO",

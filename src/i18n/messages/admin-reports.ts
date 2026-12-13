@@ -94,7 +94,7 @@ export const adminReportsMessages = defineMessages({
   id: {
     metaTitle: "Laporan penjualan",
     title: "Laporan penjualan",
-    sub: "Penjualan, pesanan dan produk terlaris di periode yang kamu pilih.",
+    sub: "Penjualan, pesanan, dan produk terlaris di periode yang kamu pilih.",
     allTime: "SEPANJANG WAKTU",
     periods: {
       label: "Periode laporan",
@@ -107,11 +107,11 @@ export const adminReportsMessages = defineMessages({
       all: "Semua",
     },
     custom: {
-      label: "Tanggal pilihan",
+      label: "Pilih tanggal",
       from: "Dari",
       to: "Sampai",
       apply: "TAMPILKAN",
-      invalid: "Tanggal itu tidak bisa ditampilkan (salah tulis atau belum terjadi), jadi ini 7 hari terakhir.",
+      invalid: "Tanggalnya salah atau belum lewat, jadi yang tampil 7 hari terakhir.",
     },
     actions: {
       print: "CETAK LAPORAN",
@@ -135,14 +135,14 @@ export const adminReportsMessages = defineMessages({
       itemsSoldSub: (n: number) => `Dari ${n} produk`,
     },
     chart: {
-      title: "Penjualan dari waktu ke waktu",
+      title: "Grafik penjualan",
       sub: (unit: Unit) =>
         unit === "day"
           ? "Menurut hari pesanan dibuat"
           : unit === "week"
             ? "Per minggu, Senin sampai Minggu"
             : "Per bulan",
-      best: (unit: Unit) => (unit === "day" ? "Hari terbaik" : unit === "week" ? "Minggu terbaik" : "Bulan terbaik"),
+      best: (unit: Unit) => (unit === "day" ? "Hari paling laris" : unit === "week" ? "Minggu paling laris" : "Bulan paling laris"),
       columns: (unit: Unit) => (unit === "day" ? "Penjualan per hari" : unit === "week" ? "Penjualan per minggu" : "Penjualan per bulan"),
       weekOf: (range: string) => `Minggu ${range}`,
       orders: (n: number) => `${n} pesanan`,

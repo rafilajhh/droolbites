@@ -60,7 +60,7 @@ export const commonMessages = defineMessages({
       subtotal: "Subtotal",
       /** `fee` is null while delivery is switched off. */
       note: (fee: string | null, pickup: boolean) =>
-        fee === null ? "Pick up for free at the store." : `Plus delivery from ${fee}${pickup ? ", or pick up for free" : ""}.`,
+        fee === null ? (pickup ? "Pick up for free at the store." : "") : `Plus delivery from ${fee}${pickup ? ", or pick up for free" : ""}.`,
       checkout: "CHECKOUT",
       continue: "Continue shopping",
       emptyTitle: "Your cart is empty",
@@ -112,9 +112,9 @@ export const commonMessages = defineMessages({
   },
   id: {
     site: {
-      title: "Droolbites — Soft cookies, brownies fudgy & tiramisu di Surabaya",
+      title: "Droolbites: soft cookies, brownies fudgy, dan tiramisu di Surabaya",
       description:
-        "Cookies tebal yang lembut di tengah, brownies fudgy dan tiramisu creamy, dibuat dalam batch kecil di Surabaya untuk diantar atau diambil di toko.",
+        "Cookies tebal yang lembut di tengah, brownies fudgy, dan tiramisu creamy. Dibuat dalam jumlah kecil di Surabaya, bisa diantar atau diambil di toko.",
     },
     announce: {
       label: "Info toko",
@@ -164,21 +164,21 @@ export const commonMessages = defineMessages({
         `${price}/${unit === "tray" ? "loyang" : unit === "portion" ? "porsi" : "buah"}`,
       subtotal: "Subtotal",
       note: (fee: string | null, pickup: boolean) =>
-        fee === null ? "Ambil di toko, gratis." : `Belum termasuk ongkir (mulai ${fee})${pickup ? ", ambil di toko gratis" : ""}.`,
+        fee === null ? (pickup ? "Ambil di toko, gratis." : "") : `Belum termasuk ongkir (mulai ${fee})${pickup ? ", ambil di toko gratis" : ""}.`,
       checkout: "CHECKOUT",
       continue: "Lanjut belanja",
       emptyTitle: "Keranjangmu masih kosong",
-      emptyBody: "Pilih beberapa dessert dari menu, nanti muncul di sini, ya.",
+      emptyBody: "Pilih dessert dari menu, nanti muncul di sini.",
       emptyCta: "LIHAT MENU",
       decrease: (name: string) => `Kurangi ${name}`,
       increase: (name: string) => `Tambah ${name}`,
       updateError: "Keranjang gagal diperbarui. Coba lagi, ya.",
       status: (n: number, subtotal: string) => `${n} item, subtotal ${subtotal}`,
-      soldOut: "Lagi habis. Hapus dulu untuk checkout.",
-      short: (n: number) => `Sisa ${n}. Kurangi jumlahnya untuk checkout.`,
+      soldOut: "Lagi habis. Hapus dulu biar bisa checkout.",
+      short: (n: number) => `Sisa ${n}. Kurangi dulu biar bisa checkout.`,
       last: (n: number) => (n === 1 ? "Ini yang terakhir." : `Sisa ${n}, semuanya sudah di keranjangmu.`),
-      fixFirst: "Ada item yang stoknya menipis. Perbaiki yang ditandai dulu sebelum checkout.",
-      closedNote: "Checkout bisa dilakukan begitu kami buka.",
+      fixFirst: "Ada yang stoknya kurang. Bereskan dulu yang ditandai, baru checkout.",
+      closedNote: "Kamu bisa checkout begitu kami buka.",
     },
     error: {
       title: "Halaman ini gagal dimuat",
@@ -187,7 +187,7 @@ export const commonMessages = defineMessages({
       home: "KEMBALI KE BERANDA",
     },
     footer: {
-      tagline: "Soft cookies, brownies fudgy dan tiramisu yang creamy dari Sememi, Surabaya.",
+      tagline: "Soft cookies, brownies fudgy, dan tiramisu creamy dari Sememi, Surabaya.",
       shop: "BELANJA",
       visit: "KUNJUNGI",
       help: "BANTUAN",
@@ -202,10 +202,10 @@ export const commonMessages = defineMessages({
       findOrder: "Cari pesanan",
       account: "Akun saya",
       newsTitle: "Jadi yang pertama coba rasa baru.",
-      newsSub: "Menu baru tiap bulan, edisi musiman, tanpa spam.",
+      newsSub: "Kabar menu baru tiap bulan dan edisi musiman. Tanpa spam.",
       newsPlaceholder: "Email kamu",
       newsSubmit: "Langganan",
-      newsThanks: "Terima kasih! Cek inbox untuk email sambutan.",
+      newsThanks: "Makasih sudah daftar! Cek inbox-mu, ada email dari kami.",
       newsInvalid: "Masukkan alamat email yang valid.",
       rights: "© 2026 Droolbites. Hak cipta dilindungi.",
     },
