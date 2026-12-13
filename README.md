@@ -94,7 +94,7 @@ From cart to completed order, and where each step runs.
 
 ```mermaid
 flowchart TD
-    A["Add to cart<br/>(cookie cart, stock-capped)"] --> B{"Store open?<br/>07:00 – 20:30"}
+    A["Add to cart<br/>(cookie cart, stock-capped)"] --> B{"Store open?<br/>07:00 – 21:30"}
     B -- no --> B1["Checkout disabled<br/>top bar: opens at …"]
     B -- yes --> C["Checkout details<br/>name, phone, delivery or pickup"]
     C -->|delivery| D["Pin on map → server:<br/>Nominatim address +<br/>OSRM road distance"]
@@ -186,7 +186,7 @@ The distance is measured on the server when the checkout details are saved (the 
 
 ## Opening hours and stock
 
-- **Hours:** set in Admin › Store settings (production: every day 07:00–21:00 WIB). Orders are taken until 30 minutes before closing (last order 20:30). Outside that the checkout buttons are disabled, the server refuses the order, and the top bar says when orders open again; unpaid orders can still be paid. `STORE_HOURS_ALWAYS_OPEN="on"` keeps checkout open for testing.
+- **Hours:** set in Admin › Store settings (production: every day 07:00–22:00 WIB). Orders are taken until 30 minutes before closing (last order 21:30). Outside that the checkout buttons are disabled, the server refuses the order, and the top bar says when orders open again; unpaid orders can still be paid. `STORE_HOURS_ALWAYS_OPEN="on"` keeps checkout open for testing.
 - **Stock:** each size has an optional stock count (empty = not tracked). It goes down when an order is paid and back up exactly once if the store declines or cancels it. Quantities on the product page and in the cart stop at what's left, and checkout lists lines that ran short.
 
 ## Payments
