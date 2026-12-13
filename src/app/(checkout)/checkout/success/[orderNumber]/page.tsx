@@ -5,13 +5,17 @@ import { CheckoutHeader } from "@/components/checkout/checkout-header";
 import { StoreContact } from "@/components/checkout/order-info";
 import { CheckoutColumns, CheckoutHeading, ReviewRows } from "@/components/checkout/checkout-section";
 import { OrderSummary } from "@/components/checkout/order-summary";
+import { formatOpenDays } from "@/components/content/hours";
 import { orderSummaryLines } from "@/components/checkout/summary-lines";
 import { ButtonLink } from "@/components/ui/button";
 import { getLocale, getMessages } from "@/i18n/server";
 import { checkoutMessages } from "@/i18n/messages/checkout";
+import { ordersMessages } from "@/i18n/messages/orders";
 import { getCurrentUser } from "@/lib/auth";
 import { cn } from "@/lib/cn";
 import { db } from "@/lib/db";
+import { formatDateTime } from "@/lib/format";
+import { DEMO_PROVIDER } from "@/lib/payments/demo";
 import { getOrderForViewer, itemCount, orderAddress, payable, withOrderToken } from "@/lib/orders";
 import { paymentMethodInfo } from "@/lib/order-status";
 import { orderPageMetadata } from "@/lib/order-metadata";
@@ -35,7 +39,13 @@ export default async function SuccessPage({ params, searchParams }: PageProps<"/
   if (!order) notFound();
   if (order.paymentStatus !== "paid") redirect(withOrderToken(`/checkout/pay/${orderNumber}`, token));
 
-  const [t, locale, settings, user] = await Promise.all([getMessages(checkoutMessages), getLocale(), getStoreSettings(), getCurrentUser()]);
+  const [t, o, locale, settings, user] = await Promise.all([
+    getMessages(checkoutMessages),
+    getMessages(ordersMessages),
+    getLocale(),
+    getStoreSettings(),
+    getCurrentUser(),
+  ]);
   const s = t.success;
   // A guest without an account for this email is offered one, with the email filled in.
   const offerAccount =
@@ -50,8 +60,14 @@ export default async function SuccessPage({ params, searchParams }: PageProps<"/
     f === "completed" ? 4 : f === "out_for_delivery" || f === "ready_for_pickup" ? 3 : f === "baking" ? 2 : f === "cancelled" ? -1 : 1;
   // The hero says what is true now, not only what was true at payment time.
   const cancelled = stage === -1;
+  // As on the order page: refunded on a date, else the promise, and neither for a demo payment (no money moved).
+  const refundLine = order.refundedAt
+    ? o.refundedOn(formatDateTime(order.refundedAt, locale))
+    : order.payments.some((p) => p.status === "paid" && p.provider !== DEMO_PROVIDER)
+      ? o.refundPromise
+      : o.questions;
   const hero = cancelled
-    ? { title: s.titleCancelled, sub: s.subCancelled }
+    ? { title: s.titleCancelled, sub: refundLine }
     : stage === 4
       ? { title: s.titleDone, sub: s.subDone }
       : stage === 3
@@ -105,7 +121,7 @@ export default async function SuccessPage({ params, searchParams }: PageProps<"/
                     <>
                       {settings.address}
                       <span className="block font-normal text-muted-foreground">
-                        {t.fulfilment.pickupHours(settings.opensAt, settings.closesAt)}
+                        {t.fulfilment.pickupHours(settings.opensAt, settings.closesAt, formatOpenDays(settings, locale))}
                       </span>
                     </>
                   ),

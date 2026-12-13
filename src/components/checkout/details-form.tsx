@@ -344,6 +344,8 @@ export function DetailsForm({
           ) : (
             <>
               <fieldset
+                // A fresh set per attempt, so React's form reset keeps the chosen radio (see payment-form.tsx).
+                key={state.attempt}
                 className="flex w-full flex-col gap-3"
                 aria-labelledby="checkout-receive"
                 aria-invalid={err("fulfilment") ? true : undefined}

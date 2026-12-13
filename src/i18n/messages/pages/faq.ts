@@ -5,6 +5,9 @@ export type FaqFacts = {
   address: string;
   hours: string;
   opensAt: string;
+  /** Switched on in the store settings. */
+  delivery: boolean;
+  pickup: boolean;
   /** Base delivery fee, e.g. "Rp10.000". */
   deliveryFee: string;
   /** How far the store delivers, in km. */
@@ -14,6 +17,8 @@ export type FaqFacts = {
   /** Every enabled payment method with its brands, e.g. "e-wallets (DANA, OVO or ShopeePay), QRIS or …". */
   paymentsDetail: string;
   counts: { cookies: number; brownieSizes: number; tiramisu: number };
+  /** What's on the menu now, as a sentence would list it: "Classic Coffee and Matcha". */
+  names: { cookies: string; brownieSizes: string; tiramisu: string };
 };
 
 const EN_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
@@ -54,6 +59,7 @@ export const faqMessages = defineMessages({
         },
       },
     },
+    and: "and",
     payments: { va: "bank virtual account", qris: "QRIS", ewallet: "e-wallets", or: "or" },
     paymentsDetail: {
       ewallet: (brands: string) => `e-wallets (${brands})`,
@@ -66,13 +72,13 @@ export const faqMessages = defineMessages({
         items: [
           {
             q: "What does Droolbites sell?",
-            a: ({ counts: c }: FaqFacts) =>
-              `We offer ${enWord(c.cookies)} soft cookie ${c.cookies === 1 ? "flavor" : "flavors"} (Chocolate Chunk, Double Chocolate, Red Velvet and White Chocolate Almond), fudgy brownies in ${enWord(c.brownieSizes)} ${c.brownieSizes === 1 ? "size" : "sizes"}, and ${enWord(c.tiramisu)} ${c.tiramisu === 1 ? "type" : "types"} of tiramisu (Classic Coffee and Matcha). Every cookie is thick, soft in the middle and sold by the piece, so you can mix flavors in one order. Tiramisu comes as single portions of soaked sponge layered with mascarpone cream and chilled overnight.`,
+            a: ({ counts: c, names }: FaqFacts) =>
+              `We offer ${enWord(c.cookies)} soft cookie ${c.cookies === 1 ? "flavor" : "flavors"} (${names.cookies}), fudgy brownies in ${enWord(c.brownieSizes)} ${c.brownieSizes === 1 ? "size" : "sizes"}, and ${enWord(c.tiramisu)} ${c.tiramisu === 1 ? "type" : "types"} of tiramisu (${names.tiramisu}). Every cookie is thick, soft in the middle and sold by the piece, so you can mix flavors in one order. Tiramisu comes as single portions of soaked sponge layered with mascarpone cream and chilled overnight.`,
           },
           {
             q: "What brownie sizes are available?",
-            a: () =>
-              "The same fudgy brownie comes in four tray sizes: 10 × 10 cm (serves 2–4), 15 × 15 cm (serves 6–9), 20 × 20 cm (serves 10–16) and 20 × 30 cm for a crowd.",
+            a: ({ counts: c, names }: FaqFacts) =>
+              `The same fudgy brownie comes in ${enWord(c.brownieSizes)} tray ${c.brownieSizes === 1 ? "size" : "sizes"}: ${names.brownieSizes}.`,
           },
         ],
       },
@@ -86,7 +92,13 @@ export const faqMessages = defineMessages({
           {
             q: "Can I choose delivery or store pickup?",
             a: (f: FaqFacts) =>
-              `Yes. Choose delivery (from ${f.deliveryFee} by distance, up to ${f.deliveryMaxKm} km from the store) or free store pickup at checkout. You can check out as a guest or sign in to follow your orders in your account. Pay by ${f.payments}.`,
+              `${
+                f.delivery && f.pickup
+                  ? `Yes. Choose delivery (from ${f.deliveryFee} by distance, up to ${f.deliveryMaxKm} km from the store) or free store pickup at checkout.`
+                  : f.delivery
+                    ? `Orders are delivered for now (from ${f.deliveryFee} by distance, up to ${f.deliveryMaxKm} km from the store). Store pickup isn't available at the moment.`
+                    : "Orders are for free store pickup for now. Delivery isn't available at the moment."
+              } You can check out as a guest or sign in to follow your orders in your account. Pay by ${f.payments}.`,
           },
           {
             q: "How can I pay?",
@@ -153,6 +165,7 @@ export const faqMessages = defineMessages({
         },
       },
     },
+    and: "dan",
     payments: { va: "virtual account bank", qris: "QRIS", ewallet: "e-wallet", or: "atau" },
     paymentsDetail: {
       ewallet: (brands: string) => `e-wallet (${brands})`,
@@ -165,13 +178,13 @@ export const faqMessages = defineMessages({
         items: [
           {
             q: "Droolbites jual apa saja?",
-            a: ({ counts: c }: FaqFacts) =>
-              `Kami punya ${idWord(c.cookies)} rasa soft cookies (Chocolate Chunk, Double Chocolate, Red Velvet dan White Chocolate Almond), brownies fudgy dalam ${idWord(c.brownieSizes)} ukuran, dan ${idWord(c.tiramisu)} jenis tiramisu (Classic Coffee dan Matcha). Semua cookies tebal, lembut di tengah dan dijual per buah, jadi kamu bisa campur rasa dalam satu pesanan. Tiramisu dijual satu porsi: bolu yang direndam, berlapis krim mascarpone dan didinginkan semalaman.`,
+            a: ({ counts: c, names }: FaqFacts) =>
+              `Kami punya ${idWord(c.cookies)} rasa soft cookies (${names.cookies}), brownies fudgy dalam ${idWord(c.brownieSizes)} ukuran, dan ${idWord(c.tiramisu)} jenis tiramisu (${names.tiramisu}). Semua cookies tebal, lembut di tengah dan dijual per buah, jadi kamu bisa campur rasa dalam satu pesanan. Tiramisu dijual satu porsi: bolu yang direndam, berlapis krim mascarpone dan didinginkan semalaman.`,
           },
           {
             q: "Brownies tersedia dalam ukuran apa saja?",
-            a: () =>
-              "Brownies fudgy yang sama tersedia dalam empat ukuran loyang: 10 × 10 cm (untuk 2–4 orang), 15 × 15 cm (untuk 6–9 orang), 20 × 20 cm (untuk 10–16 orang) dan 20 × 30 cm untuk rombongan.",
+            a: ({ counts: c, names }: FaqFacts) =>
+              `Brownies fudgy yang sama tersedia dalam ${idWord(c.brownieSizes)} ukuran loyang: ${names.brownieSizes}.`,
           },
         ],
       },
@@ -185,7 +198,13 @@ export const faqMessages = defineMessages({
           {
             q: "Bisa pilih diantar atau ambil di toko?",
             a: (f: FaqFacts) =>
-              `Bisa. Pilih diantar (ongkir mulai ${f.deliveryFee} sesuai jarak, maksimal ${f.deliveryMaxKm} km dari toko) atau ambil di toko gratis saat checkout. Kamu bisa checkout sebagai tamu atau masuk ke akun untuk memantau pesanan. Bayar lewat ${f.payments}.`,
+              `${
+                f.delivery && f.pickup
+                  ? `Bisa. Pilih diantar (ongkir mulai ${f.deliveryFee} sesuai jarak, maksimal ${f.deliveryMaxKm} km dari toko) atau ambil di toko gratis saat checkout.`
+                  : f.delivery
+                    ? `Sementara ini pesanan hanya diantar (ongkir mulai ${f.deliveryFee} sesuai jarak, maksimal ${f.deliveryMaxKm} km dari toko). Ambil di toko belum tersedia.`
+                    : "Sementara ini pesanan hanya bisa diambil di toko, gratis. Pengantaran belum tersedia."
+              } Kamu bisa checkout sebagai tamu atau masuk ke akun untuk memantau pesanan. Bayar lewat ${f.payments}.`,
           },
           {
             q: "Bisa bayar pakai apa?",

@@ -176,7 +176,8 @@ export async function saveProduct(_prev: ProductFormState, formData: FormData): 
 
   // Sizes that appear in past orders cannot be deleted (order_items FK).
   const keptIds = new Set(ids.filter(Boolean));
-  const removed = existing?.variants.filter((v) => !keptIds.has(v.id.toString())) ?? [];
+  const openedIds = new Set(formData.getAll("openedVariantId").map(String));
+  const removed = existing?.variants.filter((v) => openedIds.has(v.id.toString()) && !keptIds.has(v.id.toString())) ?? [];
   if (removed.some((v) => v._count.orderItems > 0)) errors.sizes = "sizeInUse";
 
   if (!parsed.success || Object.keys(errors).length > 0) return { status: "error", errors };

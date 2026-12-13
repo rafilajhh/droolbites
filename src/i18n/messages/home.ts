@@ -18,8 +18,8 @@ export const homeMessages = defineMessages({
     usp: {
       label: "Why Droolbites",
       pause: "Pause scrolling",
-      delivery: "Delivery across Surabaya",
-      pickup: "Pickup at Jl. Palem Sememi",
+      delivery: (city: string) => `Delivery across ${city}`,
+      pickup: (street: string) => `Pickup at ${street}`,
       /** The payment kinds checkout offers right now (store settings plus the gateway's active channels). */
       pay: { lead: "Pay by", qris: "QRIS", ewallet: "e-wallet", va: "bank transfer", or: "or" },
     },
@@ -117,8 +117,8 @@ export const homeMessages = defineMessages({
     usp: {
       label: "Kenapa Droolbites",
       pause: "Jeda teks berjalan",
-      delivery: "Antar ke seluruh Surabaya",
-      pickup: "Ambil di Jl. Palem Sememi",
+      delivery: (city: string) => `Antar ke seluruh ${city}`,
+      pickup: (street: string) => `Ambil di ${street}`,
       pay: { lead: "Bayar pakai", qris: "QRIS", ewallet: "e-wallet", va: "transfer bank", or: "atau" },
     },
     cookies: {

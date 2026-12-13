@@ -5,7 +5,8 @@ import { useState } from "react";
 import { cn } from "@/lib/cn";
 
 function initials(name: string) {
-  const words = name.trim().split(/\s+/).filter(Boolean);
+  // By code point: half an emoji differs between server and browser.
+  const words = name.trim().split(/\s+/).filter(Boolean).map((word) => [...word]);
   const letters = words.length > 1 ? [words[0][0], words[words.length - 1][0]] : [words[0]?.[0] ?? "?"];
   return letters.join("").toUpperCase();
 }

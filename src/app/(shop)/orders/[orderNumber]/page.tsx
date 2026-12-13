@@ -6,6 +6,7 @@ import { ReviewRows } from "@/components/checkout/checkout-section";
 import { StoreContact } from "@/components/checkout/order-info";
 import { OrderSummary } from "@/components/checkout/order-summary";
 import { ReorderButton } from "@/components/checkout/reorder-button";
+import { formatOpenDays } from "@/components/content/hours";
 import { orderSummaryLines } from "@/components/checkout/summary-lines";
 import { Badge } from "@/components/ui/badges";
 import { ArrowLink, ButtonLink } from "@/components/ui/button";
@@ -173,7 +174,7 @@ export default async function OrderDetailPage({ params, searchParams }: PageProp
             <>
               {settings.address}
               <span className="block font-normal text-muted-foreground">
-                {ct.fulfilment.pickupHours(settings.opensAt, settings.closesAt)}
+                {ct.fulfilment.pickupHours(settings.opensAt, settings.closesAt, formatOpenDays(settings, locale))}
               </span>
             </>
           ),

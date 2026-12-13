@@ -8,6 +8,7 @@ import { toShopCategories } from "@/components/shop/shop-product";
 import { AccordionItem } from "@/components/ui/accordion";
 import { ArrowLink } from "@/components/ui/button";
 import { photoFrame } from "@/components/ui/snapshot";
+import { brownieServings } from "@/content/products";
 import { faqMessages, type FaqFacts } from "@/i18n/messages/pages/faq";
 import { getLocale, getMessages } from "@/i18n/server";
 import { getMenu } from "@/lib/catalog";
@@ -16,6 +17,7 @@ import { formatRupiah } from "@/lib/format";
 import { PAYMENT_GROUPS, PRIMARY_VA_COUNT, paymentMethodInfo } from "@/lib/order-status";
 import { getPaymentOptions } from "@/lib/payments";
 import { getStoreSettings } from "@/lib/settings";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getMessages(faqMessages);
@@ -73,11 +75,18 @@ export default async function FaqPage() {
 
   const productsIn = (slug: string) => menu.find((c) => c.slug === slug)?.products ?? [];
   const brownieSizes = new Set(productsIn("brownies").flatMap((p) => p.variants.map((v) => v.name)));
+  // "20 × 20 cm (serves 10–16)"; a size added in the admin has no serving note.
+  const sized = [...brownieSizes].map((name) => {
+    const serves = brownieServings[name]?.[locale].toLowerCase();
+    return serves ? `${name} (${serves})` : name;
+  });
 
   const facts: FaqFacts = {
     address: settings.address,
     hours: formatOpeningHours(settings, locale),
     opensAt: settings.opensAt,
+    delivery: settings.deliveryEnabled,
+    pickup: settings.pickupEnabled,
     deliveryFee: formatRupiah(settings.deliveryFee),
     deliveryMaxKm: settings.deliveryMaxKm,
     email: settings.email,
@@ -87,6 +96,11 @@ export default async function FaqPage() {
       cookies: productsIn("soft-cookies").length,
       brownieSizes: brownieSizes.size,
       tiramisu: productsIn("tiramisu").length,
+    },
+    names: {
+      cookies: list(productsIn("soft-cookies").map((p) => p.name), t.and),
+      brownieSizes: list(sized, t.and),
+      tiramisu: list(productsIn("tiramisu").map((p) => p.name.replace(/ Tiramisu$/, "")), t.and),
     },
   };
 
@@ -112,7 +126,7 @@ export default async function FaqPage() {
                 {settings.phone}
               </a>
               <a
-                href={`https://wa.me/${settings.phone.replace(/\D/g, "")}`}
+                href={whatsappUrl(settings.phone)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={contactLink}

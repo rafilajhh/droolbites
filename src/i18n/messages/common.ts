@@ -58,7 +58,9 @@ export const commonMessages = defineMessages({
       /** Unit price beside a quantity of two or more; `unit` names what one of them is. */
       each: (price: string, unit: "tray" | "piece" | "portion") => `${price} ${unit === "tray" ? "per tray" : "each"}`,
       subtotal: "Subtotal",
-      note: (fee: string) => `Plus delivery from ${fee}, or pick up for free.`,
+      /** `fee` is null while delivery is switched off. */
+      note: (fee: string | null, pickup: boolean) =>
+        fee === null ? "Pick up for free at the store." : `Plus delivery from ${fee}${pickup ? ", or pick up for free" : ""}.`,
       checkout: "CHECKOUT",
       continue: "Continue shopping",
       emptyTitle: "Your cart is empty",
@@ -77,15 +79,19 @@ export const commonMessages = defineMessages({
       /** Outside ordering hours, under the subtotal while CHECKOUT is off: the announce line, then this. */
       closedNote: "You can check out once we open.",
     },
+    /** Any storefront, checkout or sign-in page that failed, most often a dropped connection. */
+    error: {
+      title: "This page didn't load",
+      sub: "Check your internet connection, then try again.",
+      retry: "TRY AGAIN",
+      home: "BACK TO HOME",
+    },
     footer: {
       tagline: "Soft cookies, fudgy brownies and creamy tiramisu from Sememi, Surabaya.",
       shop: "SHOP",
       visit: "VISIT",
       help: "HELP",
       menu: "Our menu",
-      cookies: "Soft cookies",
-      brownies: "Brownies",
-      tiramisu: "Tiramisu",
       story: "Our story",
       location: "Location",
       faq: "FAQ",
@@ -157,7 +163,8 @@ export const commonMessages = defineMessages({
       each: (price: string, unit: "tray" | "piece" | "portion") =>
         `${price}/${unit === "tray" ? "loyang" : unit === "portion" ? "porsi" : "buah"}`,
       subtotal: "Subtotal",
-      note: (fee: string) => `Belum termasuk ongkir (mulai ${fee}), ambil di toko gratis.`,
+      note: (fee: string | null, pickup: boolean) =>
+        fee === null ? "Ambil di toko, gratis." : `Belum termasuk ongkir (mulai ${fee})${pickup ? ", ambil di toko gratis" : ""}.`,
       checkout: "CHECKOUT",
       continue: "Lanjut belanja",
       emptyTitle: "Keranjangmu masih kosong",
@@ -173,15 +180,18 @@ export const commonMessages = defineMessages({
       fixFirst: "Ada item yang stoknya menipis. Perbaiki yang ditandai dulu sebelum checkout.",
       closedNote: "Checkout bisa dilakukan begitu kami buka.",
     },
+    error: {
+      title: "Halaman ini gagal dimuat",
+      sub: "Cek koneksi internetmu, lalu coba lagi.",
+      retry: "COBA LAGI",
+      home: "KEMBALI KE BERANDA",
+    },
     footer: {
       tagline: "Soft cookies, brownies fudgy dan tiramisu yang creamy dari Sememi, Surabaya.",
       shop: "BELANJA",
       visit: "KUNJUNGI",
       help: "BANTUAN",
       menu: "Menu kami",
-      cookies: "Soft cookies",
-      brownies: "Brownies",
-      tiramisu: "Tiramisu",
       story: "Cerita kami",
       location: "Lokasi",
       faq: "FAQ",

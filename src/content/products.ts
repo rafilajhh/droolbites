@@ -220,11 +220,11 @@ export function localized(text: Text | undefined, locale: Locale): string | unde
 }
 
 /**
- * The description written in the admin, or null while the DB still holds the seeded English text
- * (`short.en`). Once rewritten it replaces the copy above, in both languages.
+ * The description written in the admin (empty when it was cleared), or null while the DB still holds the
+ * seeded English text (`short.en`). Once edited it replaces the copy above, in both languages.
  */
 function adminDescription(slug: string, dbDescription: string | null) {
-  return dbDescription && dbDescription !== productContent[slug]?.short?.en ? dbDescription : null;
+  return dbDescription === productContent[slug]?.short?.en ? null : (dbDescription ?? "");
 }
 
 /** Card description in the active language; the DB value for products added or described in the admin. */

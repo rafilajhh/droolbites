@@ -34,6 +34,7 @@ const settings = {
   email: "hello@droolbites.biz.id",
   opensAt: "07:00",
   closesAt: "21:00",
+  openDays: "mon,tue,wed,thu,fri,sat,sun",
 };
 const footer = { storeName: settings.storeName, address: settings.address, phone: settings.phone, email: settings.email };
 const ctx = { settings, token: "sample-token" };

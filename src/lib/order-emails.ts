@@ -9,7 +9,9 @@ import { appUrl, sendMail } from "./mail";
 import { cancelReasonText, paymentMethodInfo } from "./order-status";
 import { getOrderByNumber, orderAccessToken, orderAddress, orderDeadline, otherRecipient, payable, type FullOrder } from "./orders";
 import { DEMO_PROVIDER } from "./payments/demo";
+import { formatOpenDays } from "@/components/content/hours";
 import { getStoreSettings, type StoreSettings } from "./settings";
+import { whatsappUrl } from "./whatsapp";
 
 /**
  * Every email about an order, in the language it was placed in: how to pay (placed, and again when
@@ -23,7 +25,7 @@ import { getStoreSettings, type StoreSettings } from "./settings";
  * settings and the order link's token, and send it.
  */
 
-export type EmailSettings = Pick<StoreSettings, "storeName" | "address" | "phone" | "email" | "opensAt" | "closesAt">;
+export type EmailSettings = Pick<StoreSettings, "storeName" | "address" | "phone" | "email" | "opensAt" | "closesAt" | "openDays">;
 /** What the composers need besides the order: the store details and the order link's token. */
 export type OrderEmailContext = { settings: EmailSettings; token: string };
 
@@ -71,12 +73,6 @@ function baseTotals(order: FullOrder, t: ReturnType<typeof base>["t"], lang: Loc
       order.deliveryFee ? formatRupiah(order.deliveryFee) : t.common.free,
     ],
   ];
-}
-
-/** A wa.me chat link for an Indonesian mobile number as it was typed (08…, +62 8…, 62 8…). */
-function whatsappUrl(phone: string) {
-  const digits = phone.replace(/\D/g, "");
-  return `https://wa.me/${digits.startsWith("0") ? `62${digits.slice(1)}` : digits}`;
 }
 
 const paidPayment = (order: FullOrder) => order.payments.find((x) => x.status === "paid");
@@ -213,7 +209,7 @@ export function orderStatusEmail(order: FullOrder, status: NotifiedStatus, ctx: 
       // What to show at the counter, then where and when to come.
       blocks = [
         { kind: "key", label: t.common.orderNumber, value: order.orderNumber },
-        { kind: "facts", facts: [{ label: t.common.pickUpAt, value: `${ctx.settings.address}\n${t.common.hours(ctx.settings.opensAt, ctx.settings.closesAt)}` }] },
+        { kind: "facts", facts: [{ label: t.common.pickUpAt, value: `${ctx.settings.address}\n${t.common.hours(ctx.settings.opensAt, ctx.settings.closesAt, formatOpenDays(ctx.settings, b.lang))}` }] },
       ];
       break;
     case "out_for_delivery": {

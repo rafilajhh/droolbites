@@ -27,7 +27,12 @@ export async function SiteHeader() {
       <AnnouncementBar />
       <HeaderBar cartCount={cart.count} accountHref={accountHref} />
       <NavMenu accountHref={accountHref} />
-      <CartDrawer cart={cart} deliveryFee={settings.deliveryFee} storeClosed={checkoutClosed(settings)} />
+      <CartDrawer
+        cart={cart}
+        deliveryFee={settings.deliveryEnabled ? settings.deliveryFee : null}
+        pickup={settings.pickupEnabled}
+        storeClosed={checkoutClosed(settings)}
+      />
       <SearchOverlay categories={toShopCategories(menu, locale)} />
     </>
   );

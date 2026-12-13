@@ -10,7 +10,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { deliveryFeeFor, isLatLng, measureDelivery, storeKey, withinRange } from "@/lib/delivery";
 import { placeAt, searchPlaces, type Place } from "@/lib/geocode";
 import { allowRequest, clientIp, perClientMax } from "@/lib/rate-limit";
-import { MAX_QTY, readCartEntries, writeCartEntries, type CartEntry } from "@/lib/cart";
+import { getCart, MAX_QTY, readCartEntries, writeCartEntries, type CartEntry } from "@/lib/cart";
 import { db } from "@/lib/db";
 import { markOrderPaidDemo, type DemoPaidResult } from "@/lib/demo-payment";
 import { deliverLater } from "@/lib/mail";
@@ -59,6 +59,7 @@ type ErrorKey =
   | "tooFar"
   | "lookupBusy"
   | "feeChanged"
+  | "priceChanged"
   | "method"
   | "methodUnavailable"
   | "payment"
@@ -280,7 +281,8 @@ export async function placeOrder(prev: PlaceOrderState, formData: FormData): Pro
     revalidatePath("/checkout/payment");
     return { error: "storeClosed", attempt };
   }
-  if (!fulfilmentEnabled(settings, details.fulfilment)) return { error: "methodUnavailable", attempt };
+  // Delivery or pickup was switched off meanwhile: that choice is made on the details step.
+  if (!fulfilmentEnabled(settings, details.fulfilment)) redirect("/checkout");
   // No distance on file, or now beyond the store's range: back to the details step to re-pin.
   const fee = checkoutDeliveryFee(settings, details);
   if (fee === null) redirect("/checkout");
@@ -289,6 +291,21 @@ export async function placeOrder(prev: PlaceOrderState, formData: FormData): Pro
   if (shownFee !== "" && Number(shownFee) !== fee) {
     revalidatePath("/checkout/payment");
     return { error: "feeChanged", attempt };
+  }
+  const cart = await getCart();
+  // Something was taken off sale since it went in. The page only lists what's left, so drop the rest from
+  // the cookie too: the shopper is told once, and can then order what they see.
+  if (cart.lines.length < entries.length) {
+    const onSale = new Set(cart.lines.map((l) => l.variantId));
+    await writeCartEntries(entries.filter((e) => onSale.has(e.v)));
+    revalidatePath("/", "layout");
+    return { error: "cartChanged", attempt };
+  }
+  // Same for a price edited meanwhile: never charge more (or less) than the page said.
+  const shownSubtotal = str(formData, "subtotal");
+  if (shownSubtotal !== "" && Number(shownSubtotal) !== cart.subtotal) {
+    revalidatePath("/checkout/payment");
+    return { error: "priceChanged", attempt };
   }
 
   const method = formData.get("method");

@@ -190,6 +190,7 @@ export function PaymentForm({
       <form action={formAction} className="flex w-full flex-col gap-8">
         {/* The delivery fee shown here; if the store's rates changed since, the order asks first. */}
         <input type="hidden" name="fee" value={review.fee} />
+        <input type="hidden" name="subtotal" value={summary.subtotal} />
         <CheckoutHeading title={p.title} sub={p.sub} />
         {storeClosed ? <ClosedNotice id="payment-closed" t={t.closed} closed={storeClosed} /> : null}
         {short.length > 0 ? <StockNotice id="payment-stock" t={t.stock} short={short} /> : null}

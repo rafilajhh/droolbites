@@ -73,7 +73,22 @@ export function ChangeMethodForm({
         </p>
       ) : null}
       {/* The group holding the current method first, as on the Payment step. */}
-      <PaymentMethodGroups t={t.payment} methods={methods} logos={logos} selected={method} onSelect={setMethod} leadMethod={current} belowMinimum={belowMinimum} fees={fees} />
+      {methods.length > 0 ? (
+        <PaymentMethodGroups
+          // A fresh set per attempt, so React's form reset keeps the chosen radio (see payment-form.tsx).
+          key={state.attempt}
+          t={t.payment}
+          methods={methods}
+          logos={logos}
+          selected={method}
+          onSelect={setMethod}
+          leadMethod={current}
+          belowMinimum={belowMinimum}
+          fees={fees}
+        />
+      ) : (
+        <p className="text-[15px] leading-normal text-muted-foreground">{t.payment.none}</p>
+      )}
       <div className="grid w-full gap-4 sm:grid-cols-2">
         <Button type="submit" disabled={pending || !method}>
           {pending ? c.saving : c.confirm}

@@ -188,8 +188,9 @@ export function DeliveryPicker({
     const q = query.trim();
     if (q.length < 3 || search.status === "loading") return;
     setSearch({ status: "loading" });
-    const result = await findPlaces(q);
-    setSearch("error" in result ? { status: "busy" } : { status: "done", places: result.places });
+    // A dropped connection reads as busy too, so the button works again.
+    const result = await findPlaces(q).catch(() => null);
+    setSearch(!result || "error" in result ? { status: "busy" } : { status: "done", places: result.places });
   }
 
   function choose(place: Place) {

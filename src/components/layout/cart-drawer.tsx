@@ -33,10 +33,13 @@ const singleUnit = /^1 (piece|portion)$/;
 export function CartDrawer({
   cart,
   deliveryFee,
+  pickup,
   storeClosed,
 }: {
   cart: Cart;
-  deliveryFee: number;
+  /** Null while delivery is switched off in the store settings. */
+  deliveryFee: number | null;
+  pickup: boolean;
   /** Outside ordering hours: a note says when orders open again and CHECKOUT is off, as on the checkout steps. */
   storeClosed: StoreClosed | null;
 }) {
@@ -240,7 +243,7 @@ export function CartDrawer({
                   labelClassName="text-base leading-6 font-semibold text-foreground"
                   valueClassName="font-display text-[22px] leading-7 tabular-nums"
                 />
-                <p className="text-[13px] leading-5 text-pretty text-muted-foreground">{t.note(formatRupiah(deliveryFee))}</p>
+                <p className="text-[13px] leading-5 text-pretty text-muted-foreground">{t.note(deliveryFee === null ? null : formatRupiah(deliveryFee), pickup)}</p>
               </div>
               {storeClosed ? (
                 <>

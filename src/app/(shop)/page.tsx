@@ -80,8 +80,8 @@ export default async function HomePage() {
     payKinds.length > 1 ? `${t.usp.pay.lead} ${payKinds.slice(0, -1).join(", ")} ${t.usp.pay.or} ${payKinds.at(-1)}` : payKinds.length ? `${t.usp.pay.lead} ${payKinds[0]}` : null;
 
   const usps = [
-    { icon: Truck, label: t.usp.delivery },
-    { icon: Store, label: t.usp.pickup },
+    ...(settings.deliveryEnabled ? [{ icon: Truck, label: t.usp.delivery(settings.city) }] : []),
+    ...(settings.pickupEnabled ? [{ icon: Store, label: t.usp.pickup(settings.address.split(",")[0].trim()) }] : []),
     ...(payLabel ? [{ icon: QrCode, label: payLabel }] : []),
   ];
 

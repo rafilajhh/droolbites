@@ -1,9 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getMessages } from "@/i18n/server";
+import { categoryName } from "@/content/products";
+import { getLocale, getMessages } from "@/i18n/server";
 import { commonMessages } from "@/i18n/messages/common";
+import { getMenu } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { getStoreSettings } from "@/lib/settings";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { Cutout } from "@/components/ui/snapshot";
 import { NewsletterForm } from "./newsletter-form";
 
@@ -15,18 +18,16 @@ const headingClass = "font-mono text-[13px] leading-normal font-semibold trackin
 
 /** pen: Footer (Rrkv4), restaged by owner request: centred badge + newsletter on top, link columns below. */
 export async function Footer() {
-  const [t, settings] = await Promise.all([getMessages(commonMessages), getStoreSettings()]);
+  const [t, settings, menu, locale] = await Promise.all([getMessages(commonMessages), getStoreSettings(), getMenu(), getLocale()]);
   const f = t.footer;
-  const wa = `https://wa.me/${settings.phone.replace(/\D/g, "")}`;
+  const wa = whatsappUrl(settings.phone);
 
   const columns = [
     {
       heading: f.shop,
       links: [
         { href: "/menu", label: f.menu },
-        { href: "/menu?category=soft-cookies", label: f.cookies },
-        { href: "/menu?category=brownies", label: f.brownies },
-        { href: "/menu?category=tiramisu", label: f.tiramisu },
+        ...menu.map((c) => ({ href: `/menu?category=${c.slug}`, label: categoryName(c.slug, c.name, locale) })),
       ],
     },
     {

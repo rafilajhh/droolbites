@@ -29,7 +29,7 @@ export const emailMessages = defineMessages({
       recipient: "Recipient",
       pickUpAt: "Pick up at",
       orderNumber: "Order number",
-      hours: (opens: string, closes: string) => `Open daily ${opens}–${closes} WIB`,
+      hours: (opens: string, closes: string, days: string | null) => `Open ${days ?? "daily"} ${opens}–${closes} WIB`,
     },
     /** How to pay: sent when the order is placed, and again when the customer switches method. */
     placed: {
@@ -215,7 +215,7 @@ export const emailMessages = defineMessages({
       recipient: "Penerima",
       pickUpAt: "Ambil di",
       orderNumber: "Nomor pesanan",
-      hours: (opens: string, closes: string) => `Buka setiap hari ${opens}–${closes} WIB`,
+      hours: (opens: string, closes: string, days: string | null) => `Buka ${days ?? "setiap hari"} ${opens}–${closes} WIB`,
     },
     placed: {
       subject: (n: string) => `Pesanan ${n} menunggu pembayaran`,

@@ -36,6 +36,7 @@ const lifestyle: Partial<
  * Product page gallery. The database holds one photo per product, so the others are a close
  * crop of it, the cookie cut-out on a tinted panel (cookies only) and at most one shop photo,
  * cropped to the part that shows this product. Crops assume the 680 × 640 main frame.
+ * A photo uploaded in the admin stands alone with its close crop: the other two show the old product.
  */
 export function galleryPhotos(
   item: { slug: string; name: string; imageUrl: string },
@@ -45,6 +46,7 @@ export function galleryPhotos(
     { src: item.imageUrl, alt: alt.product(item.name) },
     { src: item.imageUrl, alt: alt.closeUp(item.name), zoom: { scale: 1.75, origin: "50% 55%" } },
   ];
+  if (item.imageUrl.startsWith("/uploads/")) return photos;
   const plate = plates[item.slug];
   if (plate) {
     photos.push({ src: `/images/cutouts/${plate.cutout}.png`, alt: alt.plate(item.name), plate: plate.tint });

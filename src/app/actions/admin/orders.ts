@@ -52,11 +52,17 @@ export async function updateFulfilmentStatus(_prev: FulfilmentState, formData: F
     select: { id: true, userId: true, fulfilmentMethod: true, fulfilmentStatus: true, paymentStatus: true },
   });
   if (!order) return { status: "invalid" };
-  if (order.fulfilmentStatus === parsed.data.status) return { status: "unchanged" };
-  if (!fulfilmentOptions(order).includes(parsed.data.status)) return { status: "invalid" };
-
   const n = parsed.data.orderNumber;
   const revalidate = () => revalidateOrder(n);
+  // Either way the page may be showing an older status (changed in another tab): bring it up to date.
+  if (order.fulfilmentStatus === parsed.data.status) {
+    revalidate();
+    return { status: "unchanged" };
+  }
+  if (!fulfilmentOptions(order).includes(parsed.data.status)) {
+    revalidate();
+    return { status: "invalid" };
+  }
   // Cancelling a paid order (in the kitchen or on its way) needs a reason the customer sees, as a decline does.
   const reason = parsed.data.status === "cancelled" && order.paymentStatus === "paid" ? cancelReasonFrom(formData) : null;
   if (parsed.data.status === "cancelled" && order.paymentStatus === "paid" && !reason) return { status: "reason" };

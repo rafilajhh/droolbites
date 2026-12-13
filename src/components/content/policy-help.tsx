@@ -1,6 +1,7 @@
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { buttonClasses } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 type HelpCopy = {
   title: string;
@@ -15,7 +16,7 @@ function ContactActions({ copy, email, phone, className }: { copy: HelpCopy; ema
   return (
     <div className={cn("flex w-full flex-col gap-3", className)}>
       <a
-        href={`https://wa.me/${phone.replace(/\D/g, "")}`}
+        href={whatsappUrl(phone)}
         target="_blank"
         rel="noopener noreferrer"
         className={buttonClasses("primary")}

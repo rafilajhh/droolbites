@@ -6,8 +6,10 @@ import { directionsUrl, formatOpeningHours, halfHourBefore } from "@/components/
 import { Sticker } from "@/components/ui/badges";
 import { ArrowLink, ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Snapshot, photoFrame } from "@/components/ui/snapshot";
+import { productImageUrl } from "@/content/products";
 import { locationMessages } from "@/i18n/messages/pages/location";
 import { getLocale, getMessages } from "@/i18n/server";
+import { getMenu } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { formatRupiah } from "@/lib/format";
 import { getStoreSettings } from "@/lib/settings";
@@ -27,16 +29,17 @@ const routeStyle = [
   { icon: Smartphone, fill: "bg-accent-teal" },
   { icon: Landmark, fill: "bg-accent-lavender" },
 ];
-/** Illustrative regulars: the product each one orders, and the tint of their card. */
+/** Illustrative regulars: the product each one orders (its link goes while it's off the menu), and the tint of their card. */
 const regulars = [
-  { slug: "chocolate-chunk", product: "Chocolate Chunk", bg: "bg-tint-mustard" },
-  { slug: "fudgy-brownies", product: "Fudgy Brownies", bg: "bg-tint-lavender" },
-  { slug: "matcha-tiramisu", product: "Matcha Tiramisu", bg: "bg-tint-salmon" },
+  { slug: "chocolate-chunk", bg: "bg-tint-mustard" },
+  { slug: "fudgy-brownies", bg: "bg-tint-lavender" },
+  { slug: "matcha-tiramisu", bg: "bg-tint-salmon" },
 ];
 
 /** pen: Location (QwcUD), plus owner-approved sections below the storefront. */
 export default async function LocationPage() {
-  const [t, locale, settings] = await Promise.all([getMessages(locationMessages), getLocale(), getStoreSettings()]);
+  const [t, locale, settings, menu] = await Promise.all([getMessages(locationMessages), getLocale(), getStoreSettings(), getMenu()]);
+  const products = menu.flatMap((c) => c.products);
   // "Jl. Palem Sememi Raya F16," / "Sememi, Benowo, Surabaya" as drawn.
   const [street, ...rest] = settings.address.split(",").map((part) => part.trim());
   const tel = `tel:${settings.phone.replace(/\s/g, "")}`;
@@ -181,6 +184,7 @@ export default async function LocationPage() {
         <ul className="grid w-full grid-cols-1 gap-4 md:grid-cols-3 lg:gap-6">
           {t.reviews.map((review, i) => {
             const pick = regulars[i];
+            const product = products.find((p) => p.slug === pick.slug);
             return (
               <li key={review.name} className={cn("flex flex-col gap-5 rounded-m p-6 lg:gap-6 lg:p-8", pick.bg)}>
                 <figure className="flex flex-1 flex-col gap-6">
@@ -191,7 +195,7 @@ export default async function LocationPage() {
                   <figcaption className="flex items-center gap-3.5">
                     <span className={cn(photoFrame, "size-14 shrink-0 rounded-pill bg-background")}>
                       <Image
-                        src={`/images/products/${pick.slug}.png`}
+                        src={productImageUrl(pick.slug, product?.imageUrl ?? null)}
                         alt=""
                         fill
                         sizes="56px"
@@ -206,47 +210,51 @@ export default async function LocationPage() {
                     </span>
                   </figcaption>
                 </figure>
-                <ArrowLink href={`/menu/${pick.slug}`} className="w-fit">
-                  {t.tryProduct(pick.product)}
-                </ArrowLink>
+                {product ? (
+                  <ArrowLink href={`/menu/${pick.slug}`} className="w-fit">
+                    {t.tryProduct(product.name)}
+                  </ArrowLink>
+                ) : null}
               </li>
             );
           })}
         </ul>
       </section>
 
-      {/* Order ahead */}
-      <section className="section-y w-full px-3 md:px-6" aria-labelledby="location-cta">
-        <div className="flex w-full flex-col gap-10 rounded-m bg-mint px-6 panel-y sm:px-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-16">
-          <div className="flex flex-col items-start gap-4">
-            <h2
-              id="location-cta"
-              className="type-section font-display text-balance font-bold text-foreground"
-            >
-              {t.ctaTitle}
-            </h2>
-            <p className="max-w-[560px] text-pretty text-lg leading-[27px] text-muted-foreground">
-              {t.ctaBody(formatRupiah(settings.deliveryFee), settings.deliveryMaxKm)}
-            </p>
-            <p className="max-w-[560px] text-pretty text-base leading-normal font-semibold text-foreground">
-              {t.pickupCutoff(halfHourBefore(settings))}
-            </p>
-            <div className="flex w-full flex-col gap-4 pt-4 sm:w-auto sm:flex-row sm:items-center">
-              <ButtonLink href="/menu">{t.ctaOrder}</ButtonLink>
-              <a href={tel} className={buttonClasses("secondary")}>
-                {t.ctaCall}
-              </a>
+      {/* Order ahead, for pickup: nothing to offer while pickup is switched off. */}
+      {settings.pickupEnabled ? (
+        <section className="section-y w-full px-3 md:px-6" aria-labelledby="location-cta">
+          <div className="flex w-full flex-col gap-10 rounded-m bg-mint px-6 panel-y sm:px-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-16">
+            <div className="flex flex-col items-start gap-4">
+              <h2
+                id="location-cta"
+                className="type-section font-display text-balance font-bold text-foreground"
+              >
+                {t.ctaTitle}
+              </h2>
+              <p className="max-w-[560px] text-pretty text-lg leading-[27px] text-muted-foreground">
+                {t.ctaBody(settings.deliveryEnabled ? formatRupiah(settings.deliveryFee) : null, settings.deliveryMaxKm)}
+              </p>
+              <p className="max-w-[560px] text-pretty text-base leading-normal font-semibold text-foreground">
+                {t.pickupCutoff(halfHourBefore(settings))}
+              </p>
+              <div className="flex w-full flex-col gap-4 pt-4 sm:w-auto sm:flex-row sm:items-center">
+                <ButtonLink href="/menu">{t.ctaOrder}</ButtonLink>
+                <a href={tel} className={buttonClasses("secondary")}>
+                  {t.ctaCall}
+                </a>
+              </div>
             </div>
+            <Snapshot
+              src="/images/site/gift-box.png"
+              alt=""
+              sizes="(min-width: 1024px) 560px, 90vw"
+              className="aspect-[4/3] w-full lg:aspect-[5/4]"
+              imageClassName="object-[50%_60%]"
+            />
           </div>
-          <Snapshot
-            src="/images/site/gift-box.png"
-            alt=""
-            sizes="(min-width: 1024px) 560px, 90vw"
-            className="aspect-[4/3] w-full lg:aspect-[5/4]"
-            imageClassName="object-[50%_60%]"
-          />
-        </div>
-      </section>
+        </section>
+      ) : null}
     </>
   );
 }

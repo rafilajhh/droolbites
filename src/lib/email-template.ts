@@ -12,6 +12,7 @@
  * where a client allows it and fall back to web-safe fonts everywhere else.
  * Every value that comes from a customer or the database goes through `esc`.
  */
+import { whatsappUrl } from "./whatsapp";
 
 /** DESIGN.md color tokens. */
 const c = {
@@ -272,7 +273,7 @@ function emailText(m: EmailContent) {
 function emailHtml(m: EmailContent) {
   const url = (path: string) => new URL(path, m.baseUrl).toString();
   const f = m.footer;
-  const wa = `https://wa.me/${f.phone.replace(/\D/g, "")}`;
+  const wa = whatsappUrl(f.phone);
   const dots = c.dots
     .map((color) => `<td style="padding:0 4px;"><div style="width:8px;height:8px;border-radius:4px;background:${color};font-size:0;line-height:0;">&nbsp;</div></td>`)
     .join("");
