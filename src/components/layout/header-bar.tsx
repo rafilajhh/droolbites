@@ -68,7 +68,7 @@ export function HeaderBar({ cartCount, accountHref }: { cartCount: number; accou
           aria-label={`${t.cart}, ${t.cartCount(cartCount)}`}
           aria-haspopup="dialog"
         >
-          <span className="relative block h-7 w-[30px]">
+          <span data-cart-bag className="relative block h-7 w-[30px]">
             <ShoppingBag className="absolute top-1 left-0 size-[22px]" aria-hidden />
             {cartCount > 0 ? (
               <CountBubble className="absolute top-0 left-3">{cartCount > 99 ? "99+" : cartCount}</CountBubble>

@@ -57,7 +57,7 @@ export function BrowniePicker({ product, legend }: { product: ShopProduct; legen
           disabled={soldOut}
           aria-disabled={pending || undefined}
           aria-busy={pending || undefined}
-          onClick={() => add(variant.id, qty)}
+          onClick={(e) => add(variant.id, qty, { from: e.currentTarget })}
         >
           {soldOut ? (
             <span className="uppercase">{m.stock.soldOut}</span>

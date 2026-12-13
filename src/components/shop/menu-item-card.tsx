@@ -1,5 +1,6 @@
 "use client";
 
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Sticker, stickerCorner } from "@/components/ui/badges";
@@ -130,25 +131,29 @@ export function MenuItemCard({
     >
       {/* The sticker sits outside the clipped photo so it can overlap the card corner. */}
       <div className={cn("relative w-full", banner && "h-full")}>
-        <Link
-          href={href}
-          tabIndex={-1}
-          aria-hidden
-          className={cn(
-            photoFrame,
-            "flex w-full flex-col bg-oat transition-transform duration-300 ease-out group-hover/card:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover/card:translate-y-0",
-            banner ? "h-full min-h-[180px] sm:min-h-[240px] xl:min-h-[300px]" : s.media,
-          )}
-        >
-          <Image
-            src={product.imageUrl}
-            alt=""
-            fill
-            sizes={banner ? "(min-width: 1024px) 316px, 50vw" : s.sizes}
-            quality={100}
-            className="object-cover transition-transform duration-300 ease-out group-hover/card:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover/card:scale-100"
-          />
-        </Link>
+        {/* The same photo on the product page: it grows into that one when the card is opened. */}
+        <ViewTransition name={`photo-${product.slug}`} share="photo" default="none">
+          <Link
+            href={href}
+            tabIndex={-1}
+            aria-hidden
+            data-cart-photo
+            className={cn(
+              photoFrame,
+              "flex w-full flex-col bg-oat transition-transform duration-300 ease-out group-hover/card:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover/card:translate-y-0",
+              banner ? "h-full min-h-[180px] sm:min-h-[240px] xl:min-h-[300px]" : s.media,
+            )}
+          >
+            <Image
+              src={product.imageUrl}
+              alt=""
+              fill
+              sizes={banner ? "(min-width: 1024px) 316px, 50vw" : s.sizes}
+              quality={100}
+              className="object-cover transition-transform duration-300 ease-out group-hover/card:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover/card:scale-100"
+            />
+          </Link>
+        </ViewTransition>
         {badge ? (
           <Sticker
             size="sm"

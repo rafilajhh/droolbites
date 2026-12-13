@@ -106,7 +106,7 @@ function SizeModalPanel({ product, onClose }: { product: ShopProduct; onClose: (
               disabled={soldOut}
               aria-disabled={pending || undefined}
               aria-busy={pending || undefined}
-              onClick={() => add(variant.id, qty, onClose)}
+              onClick={() => add(variant.id, qty, { onAdded: onClose })}
             >
               {soldOut ? (
                 <span className="uppercase">{m.stock.soldOut}</span>

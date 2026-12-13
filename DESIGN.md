@@ -492,6 +492,14 @@ Checkout · Done: the mint check, a `type-checkout` title for what is true now (
 ### Motion
 Durations 150-300ms, `ease-out`, on color, transform and opacity only. Photo hover zoom is one recipe everywhere (menu cards, FAQ and 404 picks): `scale-[1.05]` over 300ms. Each animation carries its own `motion-reduce:` fallback (fade instead of slide, static row instead of marquee); there is no global reduced-motion kill.
 
+Five authored moments go past that (owner request 13 Dec 2026), and nothing else does; no section fades in on scroll:
+- **Toss into the bag** (`fly-to-cart.ts`): the product's photo, cut round like a cookie, arcs into the header bag in 480ms, the bag gives a small bounce, then the cart drawer opens.
+- **Card to product page:** the card's photo grows into the product page's photo, and back (a `<ViewTransition>` pair, 420ms).
+- **Hero:** the photo settles, the copy rises in order, the four sprinkles drop on last and the sticker is slapped on, about 1.3s in all.
+- **Rolling cookies:** the `Cutout`s roll to their place on the panel edge, tied to the scroll.
+- **Order placed / tracked:** the success check pops with one burst of sprinkles in the logo's colors; the order bar fills up to the current step.
+With reduced motion all five show their end state at once.
+
 ## Do's and Don'ts
 
 ### Do:

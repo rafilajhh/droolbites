@@ -160,7 +160,7 @@ export function ProductBuy({
             disabled={soldOut}
             aria-disabled={pending || undefined}
             aria-busy={pending || undefined}
-            onClick={() => add(variant.id, qty)}
+            onClick={(e) => add(variant.id, qty, { from: e.currentTarget })}
           >
             {addLabel}
           </Button>
@@ -222,7 +222,7 @@ export function ProductBuy({
             disabled={soldOut}
             aria-disabled={pending || undefined}
             aria-busy={pending || undefined}
-            onClick={() => add(variant.id, qty)}
+            onClick={(e) => add(variant.id, qty, { from: e.currentTarget })}
           >
             {addLabel}
           </Button>

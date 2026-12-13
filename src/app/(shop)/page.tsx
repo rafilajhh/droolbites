@@ -100,7 +100,7 @@ export default async function HomePage() {
             priority
             quality={100}
             sizes="(min-width: 1440px) 1392px, 100vw"
-            className="object-cover"
+            className="object-cover motion-safe:animate-hero-settle"
           />
           {/* Below md the centred crop is plain green (the desserts sit at the photo's edges), so two
               smaller copies, faded out with a mask, frame the copy from the top-left and bottom-right. */}
@@ -117,14 +117,14 @@ export default async function HomePage() {
           />
           {/* One line in both languages from 320px; nowrap so the wider fallback font can't wrap it while the web
               font loads (that would move everything under it). */}
-          <Chip className="relative bg-highlight! whitespace-nowrap text-ink">{t.hero.chip}</Chip>
-          <h1 className="relative w-full font-display type-hero font-bold text-balance text-white">{t.hero.title}</h1>
-          <p className="relative max-w-[600px] text-pretty text-[17px] leading-[26px] text-white lg:text-xl lg:leading-[30px]">
+          <Chip className="relative bg-highlight! whitespace-nowrap text-ink motion-safe:animate-hero-rise">{t.hero.chip}</Chip>
+          <h1 className="relative w-full font-display type-hero font-bold text-balance text-white motion-safe:animate-hero-rise motion-safe:[animation-delay:70ms]">{t.hero.title}</h1>
+          <p className="relative max-w-[600px] text-pretty text-[17px] leading-[26px] text-white motion-safe:animate-hero-rise motion-safe:[animation-delay:140ms] lg:text-xl lg:leading-[30px]">
             {t.hero.sub}
           </p>
           {/* On phones the buttons stack at one full width (max 400px). A row that wraps only when the labels
               don't fit would wrap or not depending on the font, so the copy jumped when the web font arrived. */}
-          <div className="relative flex items-center justify-center gap-4 pt-2 max-sm:w-full max-sm:max-w-[400px] max-sm:flex-col max-sm:items-stretch max-sm:gap-3">
+          <div className="relative flex items-center justify-center gap-4 pt-2 max-sm:w-full max-sm:max-w-[400px] max-sm:flex-col max-sm:items-stretch max-sm:gap-3 motion-safe:animate-hero-rise motion-safe:[animation-delay:210ms]">
             <Link href="/menu" className={buttonClasses("inverse", "text-moss-deep!")}>
               {t.hero.order}
             </Link>
@@ -137,12 +137,12 @@ export default async function HomePage() {
           </div>
           {cookiesFrom !== null ? (
             <div className="relative flex flex-wrap items-center justify-center gap-2.5">
-              {/* The logo's letter colors, as a little row of sprinkles. */}
+              {/* The logo's letter colors, as a little row of sprinkles: they drop on last, like the topping. */}
               <span className="flex items-center gap-2.5" aria-hidden>
-                <span className="size-2.5 rounded-full bg-accent-magenta" />
-                <span className="size-2.5 rounded-full bg-accent-mustard" />
-                <span className="size-2.5 rounded-full bg-accent-teal" />
-                <span className="size-2.5 rounded-full bg-accent-lavender" />
+                <span className="size-2.5 rounded-full bg-accent-magenta motion-safe:animate-sprinkle-drop motion-safe:[animation-delay:500ms]" />
+                <span className="size-2.5 rounded-full bg-accent-mustard motion-safe:animate-sprinkle-drop motion-safe:[animation-delay:590ms]" />
+                <span className="size-2.5 rounded-full bg-accent-teal motion-safe:animate-sprinkle-drop motion-safe:[animation-delay:680ms]" />
+                <span className="size-2.5 rounded-full bg-accent-lavender motion-safe:animate-sprinkle-drop motion-safe:[animation-delay:770ms]" />
               </span>
               <p className="font-mono text-[13px] leading-[20px] font-semibold text-white sm:text-sm sm:leading-[21px]">
                 {t.hero.proof(products.length, formatRupiah(cookiesFrom))}
@@ -153,7 +153,7 @@ export default async function HomePage() {
           {newProduct ? (
             <Link
               href={`/menu/${newProduct.slug}`}
-              className="absolute right-10 bottom-14 hidden rounded-pill transition-transform hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100 lg:block xl:right-16 xl:bottom-20"
+              className="absolute right-10 bottom-14 hidden rounded-pill transition-transform hover:scale-105 motion-safe:animate-sticker-slap motion-safe:[animation-delay:950ms] motion-reduce:transition-none motion-reduce:hover:scale-100 lg:block xl:right-16 xl:bottom-20"
             >
               <Sticker>{t.hero.sticker(newProduct.name)}</Sticker>
             </Link>
@@ -186,7 +186,7 @@ export default async function HomePage() {
       {brownies && brownieRow ? (
         <section className="w-full px-3 sm:px-6" aria-labelledby="home-brownies">
           <div className="panel-y flex w-full flex-col items-center gap-6 rounded-m bg-tint-lavender px-5 sm:px-10 lg:flex-row lg:gap-16 lg:px-16">
-            <div className={cn(photoFrame, "aspect-[560/500] w-full max-w-[560px] shrink-0 bg-oat lg:max-w-[420px] xl:max-w-[520px]")}>
+            <div data-cart-photo className={cn(photoFrame, "aspect-[560/500] w-full max-w-[560px] shrink-0 bg-oat lg:max-w-[420px] xl:max-w-[520px]")}>
               <Image
                 src={brownies.imageUrl}
                 alt={t.browniesAlt}
@@ -251,6 +251,7 @@ export default async function HomePage() {
             <Cutout
               name="double-chocolate"
               width={120}
+              from="right"
               className="-right-14 -bottom-9 hidden lg:block"
             />
           </div>

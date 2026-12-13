@@ -56,24 +56,41 @@ const cutoutSize: Record<CutoutName, [number, number]> = {
 /**
  * Purely decorative cookie scattered over a panel edge. Hidden from assistive tech and
  * never clickable; callers position it (absolute) and hide it where it would crowd text.
+ * It rolls to its place as the page scrolls, in from the side named by `from` (globals.css, roll-in).
  */
-export function Cutout({ name, width, className }: { name: CutoutName; width: number; className?: string }) {
+export function Cutout({
+  name,
+  width,
+  from = "left",
+  className,
+}: {
+  name: CutoutName;
+  width: number;
+  from?: "left" | "right";
+  className?: string;
+}) {
   const [w, h] = cutoutSize[name];
   return (
-    <Image
-      src={`/images/cutouts/${name}.png`}
-      alt=""
+    // The shadow is on the still box, so it stays under the cookie while that turns.
+    <span
       aria-hidden
-      width={w}
-      height={h}
-      quality={100}
-      sizes={`${width}px`}
-      draggable={false}
-      style={{ width, height: "auto" }}
+      style={{ width }}
       className={cn(
         "pointer-events-none absolute drop-shadow-[0_10px_12px_color-mix(in_srgb,var(--ink)_22%,transparent)] select-none",
+        from === "right" && "[--roll:-1]",
         className,
       )}
-    />
+    >
+      <Image
+        src={`/images/cutouts/${name}.png`}
+        alt=""
+        width={w}
+        height={h}
+        quality={100}
+        sizes={`${width}px`}
+        draggable={false}
+        className="block h-auto w-full roll-in"
+      />
+    </span>
   );
 }

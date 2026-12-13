@@ -44,7 +44,7 @@ export function AddButton({ product, className }: { product: ShopProduct; classN
         <button
           type="button"
           // aria-disabled instead of disabled keeps focus on the button while adding; the hook ignores clicks meanwhile.
-          onClick={() => (multi ? setOpen(true) : add(product.variants[0].id, 1))}
+          onClick={(e) => (multi ? setOpen(true) : add(product.variants[0].id, 1, { from: e.currentTarget }))}
           aria-disabled={pending || undefined}
           aria-label={multi ? t.chooseSize(product.name) : t.add(product.name)}
           aria-haspopup={multi ? "dialog" : undefined}

@@ -137,7 +137,7 @@ export default async function ProductPage({ params }: PageProps<"/menu/[slug]">)
             On a phone on its side (under 480px tall) it is held to about two thirds of the screen's height and
             centred, so the name and price come up in the second screen instead of after one and a half. */}
         <div className="lg:sticky lg:top-24 lg:w-[46%] lg:shrink-0 lg:self-start xl:w-[52%] xl:max-w-[680px] [@media(max-height:480px)]:mx-auto [@media(max-height:480px)]:w-full [@media(max-height:480px)]:max-w-[70dvh]">
-          <ProductGallery photos={photos} badge={item.badge} />
+          <ProductGallery slug={item.slug} photos={photos} badge={item.badge} />
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-7 lg:pt-6">
           <ProductBuy

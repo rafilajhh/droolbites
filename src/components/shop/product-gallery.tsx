@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, ViewTransition } from "react";
 import Image from "next/image";
 import { Sticker, stickerCorner } from "@/components/ui/badges";
 import { photoFrame } from "@/components/ui/snapshot";
@@ -79,9 +79,12 @@ const thumbGrid: Partial<Record<number, { cols: string; aspect: string }>> = {
 
 /** pen: product detail Gallery — 640px main photo and up to four 150px thumbnails. */
 export function ProductGallery({
+  slug,
   photos,
   badge,
 }: {
+  /** Pairs the main photo with the one on the product's card (see menu-item-card.tsx). */
+  slug: string;
   photos: GalleryPhoto[];
   badge?: { label: string; className: string };
 }) {
@@ -96,17 +99,22 @@ export function ProductGallery({
       className="flex w-full flex-col gap-3 sm:gap-4"
     >
       <div className="relative w-full">
-        <div className={cn(photoFrame, "aspect-[680/640] w-full bg-oat")}>
-          <GalleryImage
-            key={index}
-            photo={current}
-            alt={current.alt}
-            priority={index === 0}
-            sizes="(min-width: 1280px) 680px, (min-width: 1024px) 46vw, 100vw"
-          />
-        </div>
+        <ViewTransition name={`photo-${slug}`} share="photo" default="none">
+          <div data-cart-photo className={cn(photoFrame, "aspect-[680/640] w-full bg-oat")}>
+            <GalleryImage
+              key={index}
+              photo={current}
+              alt={current.alt}
+              priority={index === 0}
+              sizes="(min-width: 1280px) 680px, (min-width: 1024px) 46vw, 100vw"
+            />
+          </div>
+        </ViewTransition>
         {badge && index === 0 ? (
-          <Sticker className={cn(stickerCorner, badge.className)}>
+          <Sticker
+            // Slapped on once the photo has landed from its card.
+            className={cn(stickerCorner, "motion-safe:animate-sticker-slap motion-safe:[animation-delay:380ms]", badge.className)}
+          >
             {badge.label}
           </Sticker>
         ) : null}

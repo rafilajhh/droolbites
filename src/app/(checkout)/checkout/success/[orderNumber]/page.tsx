@@ -6,6 +6,7 @@ import { StoreContact } from "@/components/checkout/order-info";
 import { CheckoutColumns, CheckoutHeading, ReviewRows } from "@/components/checkout/checkout-section";
 import { OrderSummary } from "@/components/checkout/order-summary";
 import { formatOpenDays } from "@/components/content/hours";
+import { SprinkleBurst } from "@/components/checkout/sprinkle-burst";
 import { orderSummaryLines } from "@/components/checkout/summary-lines";
 import { ButtonLink } from "@/components/ui/button";
 import { getLocale, getMessages } from "@/i18n/server";
@@ -100,8 +101,14 @@ export default async function SuccessPage({ params, searchParams }: PageProps<"/
           <div className="flex w-full flex-col gap-8">
             <CheckoutHeading
               lead={
-                <span className={cn("mb-1 flex size-14 items-center justify-center rounded-pill", cancelled ? "bg-tint-salmon" : "bg-mint")}>
-                  <HeroIcon className={cn("size-7", cancelled ? "text-error" : "text-primary")} aria-hidden />
+                <span
+                  className={cn(
+                    "relative mb-1 flex size-14 items-center justify-center rounded-pill",
+                    cancelled ? "bg-tint-salmon" : "bg-mint motion-safe:animate-check-pop",
+                  )}
+                >
+                  {cancelled ? null : <SprinkleBurst />}
+                  <HeroIcon className={cn("relative size-7", cancelled ? "text-error" : "text-primary motion-safe:animate-check-draw")} aria-hidden />
                 </span>
               }
               title={hero.title}

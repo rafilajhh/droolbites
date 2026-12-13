@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { addToCart } from "@/app/actions/cart";
 import { useOpenCart } from "@/components/layout/shop-ui";
+import { flyToCart } from "./fly-to-cart";
 
 /**
- * Adds a variant to the cookie cart, then slides the cart drawer in.
+ * Adds a variant to the cookie cart, then slides the cart drawer in. Given the pressed button (`from`), the
+ * product's photo flies to the bag while the server answers, and the drawer follows once it has landed.
  * `pending` stays true until the server action (and its revalidation) is done;
  * repeated calls while pending are ignored, so a double click adds once.
  * Buttons use aria-disabled (not `disabled`) while pending so they keep focus.
@@ -35,23 +37,27 @@ export function useAddToCart() {
     }, 4000);
   };
 
-  const add = (variantId: string, qty: number, onAdded?: () => void) => {
+  const add = (variantId: string, qty: number, { from, onAdded }: { from?: HTMLElement; onAdded?: () => void } = {}) => {
     if (busy.current) return;
     busy.current = true;
     clearTimeout(clearFailed.current);
     setFailed(false);
     setLeft(null);
     setMax(null);
+    const flight = from ? flyToCart(from) : null;
     startTransition(async () => {
       try {
         const result = await addToCart(variantId, qty);
         if (result.ok) {
+          await flight?.landed;
           onAdded?.();
           openCart();
         } else {
+          flight?.cancel();
           fail(result.left, result.max);
         }
       } catch {
+        flight?.cancel();
         fail();
       } finally {
         busy.current = false;

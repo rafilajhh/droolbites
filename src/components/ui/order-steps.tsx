@@ -55,7 +55,7 @@ export function OrderSteps({
         <span aria-hidden className="absolute top-4 right-4 left-4 h-0.5 -translate-y-1/2 bg-border-divider" />
         <span
           aria-hidden
-          className="absolute top-4 left-4 h-[3px] -translate-y-1/2 bg-primary"
+          className="absolute top-4 left-4 h-[3px] origin-left -translate-y-1/2 bg-primary motion-safe:animate-line-fill"
           style={{ width: last > 0 ? `calc((100% - 2rem) * ${Math.max(reached, 0) / last})` : 0 }}
         />
         {steps.map((step, i) => (
@@ -75,7 +75,7 @@ export function OrderSteps({
                 step.state === "done"
                   ? "bg-primary text-primary-foreground"
                   : step.state === "current"
-                    ? "bg-highlight text-foreground ring-4 ring-tint-mustard"
+                    ? "bg-highlight text-foreground ring-4 ring-tint-mustard motion-safe:animate-check-pop motion-safe:[animation-delay:250ms]"
                     : "bg-white text-muted-foreground inset-ring-1 inset-ring-border-subtle",
               )}
             >

@@ -40,6 +40,7 @@ export function ReviewBand({
         <Cutout
           name="white-chocolate-almond"
           width={128}
+          from="right"
           className="-top-12 right-10 hidden lg:block"
         />
         <div className="flex min-w-0 flex-col items-start gap-8">
